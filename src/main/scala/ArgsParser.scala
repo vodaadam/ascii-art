@@ -1,6 +1,5 @@
 
 class ArgsParser {
-//  Array[String] tokens;
 
+  def tokenize(args: Array[String]): List[RawToken] = new List[RawToken]
 
-}
