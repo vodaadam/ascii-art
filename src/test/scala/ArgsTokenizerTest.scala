@@ -1,5 +1,6 @@
+import ascii_art.{ArgsTokenizer, RawToken}
 import org.scalatest.funsuite.AnyFunSuite
-import org.scalatest.EitherValues._
+import org.scalatest.EitherValues.*
 import org.scalatest.matchers.should.Matchers
 
 class ArgsTokenizerSpec extends AnyFunSuite with Matchers {
@@ -14,12 +15,12 @@ class ArgsTokenizerSpec extends AnyFunSuite with Matchers {
 
   test("tokenize - single param without values") {
     val res = ArgsTokenizer.tokenize(Array("--image"))
-    asLists(res) shouldBe List(List("image"))
+    asLists(res) shouldBe List(List("ascii_art/image"))
   }
 
   test("tokenize - param with one value") {
     val res = ArgsTokenizer.tokenize(Array("--image", "test.jpg"))
-    asLists(res) shouldBe List(List("image", "test.jpg"))
+    asLists(res) shouldBe List(List("ascii_art/image", "test.jpg"))
   }
 
   test("tokenize - param with multiple values append to last token") {
@@ -30,7 +31,7 @@ class ArgsTokenizerSpec extends AnyFunSuite with Matchers {
   test("tokenize - multiple params and values, including flag-like param without value") {
     val res = ArgsTokenizer.tokenize(Array("--image", "a.jpg", "--rotate", "+90", "--invert"))
     asLists(res) shouldBe List(
-      List("image", "a.jpg"),
+      List("ascii_art/image", "a.jpg"),
       List("rotate", "+90"),
       List("invert")
     )
@@ -89,7 +90,7 @@ class ArgsTokenizerSpec extends AnyFunSuite with Matchers {
       "--output-console"
     ))
     asLists(res) shouldBe List(
-      List("image", "test.png"),
+      List("ascii_art/image", "test.png"),
       List("scale", "0.25"),
       List("rotate", "-180"),
       List("table", "bourke-small"),
