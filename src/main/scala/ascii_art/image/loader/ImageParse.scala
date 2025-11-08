@@ -2,7 +2,7 @@ package ascii_art.image.loader
 
 import ascii_art.image.ImageRgb
 import ascii_art.image.decoder.Decoder
-import ascii_art.ErrorReporter
+import modules.ErrorReporter
 
 abstract class ImageParser {
   final def parse(path: String, decoders: List[Decoder]): ImageRgb = {

@@ -1,4 +1,5 @@
-import ascii_art.{ArgsTokenizer, RawToken}
+import modules.RawToken
+import modules.ui_handler.ArgsTokenizer
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.EitherValues.*
 import org.scalatest.matchers.should.Matchers
