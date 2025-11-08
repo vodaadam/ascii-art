@@ -1,4 +1,4 @@
-package ascii_art
+package modules
 
 class RawToken {
   private var list: List[String] = List.empty[String]

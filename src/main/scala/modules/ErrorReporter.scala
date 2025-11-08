@@ -1,4 +1,4 @@
-package ascii_art
+package modules
 
 import ascii_art.image.decoder.Decoder
 

@@ -1,4 +1,6 @@
-package ascii_art
+package modules.ui_handler
+
+import modules.{ErrorReporter, RawToken}
 
 object ArgsTokenizer {
   private val ParamPattern = "^--(.+)".r
