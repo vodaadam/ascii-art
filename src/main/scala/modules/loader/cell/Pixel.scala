@@ -1,5 +1,5 @@
 package modules.loader.cell
-import ascii_art.image.ImagePixel
+import modules.loader.ImagePixel
 
 trait Pixel extends Cell
 final case class GreyPixel(gray: Int) extends ImagePixel {

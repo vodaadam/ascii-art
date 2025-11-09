@@ -1,15 +1,15 @@
 package modules.loader
 
-class ImageRandom extends ImageSource {
+import modules.loader.cell.RgbPixel
 
-  //  override def load(): ImageRgb = {
-  //
-  //  }
+final class ImageRandom(width: Int, height: Int, seed: Long) extends ImageSource {
+  require(width > 0 && height > 0, s"Invalid dimensions: ${width}x${height}")
 
-  //  def random(): ImageRgb = {
-  //    val r = new scala.util.Random
-  //    r.nextInt(100)
-  //
-  //  }
-
+  override def load(): ImageRgb = {
+    val rnd = new scala.util.Random(seed)
+    val pixels = Vector.fill(width * height) {
+      RgbPixel(rnd.nextInt(256), rnd.nextInt(256), rnd.nextInt(256))
+    }
+    new ImageRgb(width, height, pixels)
+  }
 }

@@ -1,6 +1,6 @@
 package modules.loader
 
-import ascii_art.image.ImageRgb
+import modules.loader.ImageRgb
 
 trait ImageSource {
   def load(): ImageRgb

@@ -1,6 +1,6 @@
 package modules.loader
 
-import ascii_art.image.cell.Cell
+import modules.loader.cell.Cell
 
 trait Image {
   type Elem <: Cell

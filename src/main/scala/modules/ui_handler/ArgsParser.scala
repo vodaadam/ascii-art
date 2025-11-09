@@ -1,6 +1,6 @@
 package modules.ui_handler
 
-import ascii_art.CliConfig
+import modules.CliConfig
 import modules.RawToken
 
 class ArgsParser {

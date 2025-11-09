@@ -1,11 +1,12 @@
 package modules.loader.decoder
 
-import ascii_art.image.ImageRgb
+import modules.loader.ImageRgb
+
+import java.awt.image.BufferedImage
 
 trait Decoder { 
   def name: String;
-  def canHandle(ext:String): Boolean;
-  def decode(path:String): ImageRgb
+  def decode(src : BufferedImage): ImageRgb
 }
 
 

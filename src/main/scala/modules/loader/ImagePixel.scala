@@ -1,6 +1,6 @@
 package modules.loader
 
-import ascii_art.image.cell.Pixel
+import modules.loader.cell.Pixel
 
 trait ImagePixel extends Image {
   type Elem <: Pixel
