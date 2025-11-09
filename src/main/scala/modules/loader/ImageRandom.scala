@@ -1,7 +1,5 @@
 package modules.loader
 
-import ascii_art.image.ImageRgb
-
 class ImageRandom extends ImageSource {
 
   //  override def load(): ImageRgb = {
