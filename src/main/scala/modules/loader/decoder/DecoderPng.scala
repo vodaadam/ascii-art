@@ -1,35 +1,44 @@
 package modules.loader.decoder
 
+import modules.error_reporter.LoadError
 import modules.loader.ImageRgb
 import modules.loader.cell.RgbPixel
 
 import java.awt.image.BufferedImage
+import java.io.File
+import javax.imageio.ImageIO
 
-final case class DecoderPng(bg: (Int, Int, Int) = (255, 255, 255)) extends Decoder {
+final case class DecoderPng() extends Decoder {
   override val name: String = "png"
-  override def decode(src: BufferedImage): ImageRgb = {
-    val (br, bgG, bb) = bg
-    val w = src.getWidth
-    val h = src.getHeight
+
+  override def decode(file: File): Either[LoadError,ImageRgb] = {
+    if (!canDecode(file)) {
+      return Left(LoadError.UnsupportedExtension(file.getName))
+    }
+
+    val imageBuffered = ImageIO.read(file)
+    
+    val width = imageBuffered.getWidth
+    val height = imageBuffered.getHeight
+
     val buf = Vector.newBuilder[RgbPixel]
-    buf.sizeHint(w * h)
+    buf.sizeHint(width * height)
+
     var y = 0
-    while (y < h) {
+    while (y < height) {
       var x = 0
-      while (x < w) {
-        val argb = src.getRGB(x, y)
-        val a = (argb >>> 24) & 0xFF
+      while (x < width) {
+        val argb = imageBuffered.getRGB(x, y)
+
         val r = (argb >>> 16) & 0xFF
         val g = (argb >>> 8) & 0xFF
         val b = argb & 0xFF
-        val R = (r * a + br * (255 - a)) / 255
-        val G = (g * a + bgG * (255 - a)) / 255
-        val B = (b * a + bb * (255 - a)) / 255
-        buf += RgbPixel(R, G, B)
+
+        buf += RgbPixel(r, g, b)
         x += 1
       }
       y += 1
     }
-    new ImageRgb(w, h, buf.result())
+    Right (new ImageRgb(width, height, buf.result()))
   }
 }
