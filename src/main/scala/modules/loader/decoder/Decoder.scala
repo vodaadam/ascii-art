@@ -9,7 +9,7 @@ import java.io.File
 trait Decoder {
   def name: String;
 
-  def decode(imageBuffered : BufferedImage): Either[LoadError,ImageRgb];
+  def decode(file : File): Either[LoadError,ImageRgb];
 
   def canDecode(file: File): Boolean = {
     file.getName.toLowerCase.endsWith(name)
