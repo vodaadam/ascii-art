@@ -1,4 +1,7 @@
 package modules.filters
-import modules.Matcher
 
-trait Filter extends Matcher[String, Filter]
+import modules.conversion.image.Image
+
+trait Filter[-In <: Image, +Out <: Image] {
+  def apply(img: In): Out
+}

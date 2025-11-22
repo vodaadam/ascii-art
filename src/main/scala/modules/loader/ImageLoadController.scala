@@ -4,7 +4,7 @@ import modules.loader.decoder.{Decoder, DecoderJpg, DecoderPng}
 import modules.RawToken
 import modules.error_reporter.LoadError
 import modules.loader.source.{FromFile, ImageSource, RandomImage}
-import java.awt.image.BufferedImage // tady zmeneno
+import java.awt.image.BufferedImage
 
 object ImageLoadController {
 
@@ -21,11 +21,11 @@ object ImageLoadController {
       case Some("--image") =>
         args.lift(1) match {
           case Some(path) if args.size == 2 => Right(FromFile(path))
-          
+
           case Some(_) => Left(LoadError.InvalidNumberOfArguments(
-          "--image takes exactly one argument (e.g. --image rocket.jpg)"
+            "--image takes exactly one argument (e.g. --image rocket.jpg)"
           ))
-            
+
           case None => Left(LoadError.DecodeFailed(
             "--image requires an image name as argument (e.g. --image rocket.jpg)"
           ))
@@ -39,7 +39,7 @@ object ImageLoadController {
   def loadImage(token: RawToken): Either[LoadError, BufferedImage] = {
     for {
       source <- detectSource(token)
-      img <- source.load(defaultDecoders.toList) 
+      img <- source.load(defaultDecoders.toList)
     } yield img
   }
 }
