@@ -3,9 +3,16 @@ package modules.conversion.tables
 import modules.conversion.image.cell.GreyPixel
 
 trait NonlinearTable extends TransformationTable {
-  /** Seznam intervalů 0..255 s přiřazeným znakem (musí pokrýt celé rozmezí, bez překryvů) */
+  /** Scale from darkest to brightest */
   def buckets: Vector[Bucket]
 
-  /** Najde bucket pro danou šedou (index ve vektoru) */
-  def findBucket(g: GreyPixel): Int
+  def index(g: GreyPixel): Int = {
+    val grey = math.max(0, math.min(MaxGrey, g.value))
+    val i = buckets.indexWhere(b => grey >= b.start && grey < b.end)
+    if (i >= 0) i else buckets.length - 1
+  }
+
+  override def map(g: GreyPixel): Char =
+    buckets(index(g)).value
+  
 }
