@@ -1,7 +1,6 @@
 package modules.conversion.image
 
-import modules.conversion.image.ImageGrey
-import modules.loader.cell.{GreyPixel, RgbPixel}
+import modules.conversion.image.cell.{GreyPixel, RgbPixel}
 
 final class ImageRgb(
                       val width: Int,

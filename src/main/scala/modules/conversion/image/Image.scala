@@ -1,7 +1,6 @@
 package modules.conversion.image
 
-import modules.loader.Image
-import modules.loader.cell.Cell
+import modules.conversion.image.cell.Cell
 
 trait Image {
   type Elem <: Cell

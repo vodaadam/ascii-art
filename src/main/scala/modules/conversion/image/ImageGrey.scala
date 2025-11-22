@@ -1,6 +1,6 @@
 package modules.conversion.image
 
-import modules.loader.cell.GreyPixel
+import modules.conversion.image.cell.GreyPixel
 
 final class ImageGrey(
                        val width: Int,
@@ -24,7 +24,7 @@ final class ImageGrey(
   }
 
   /** 0..255 */
-  def grey(x: Int, y: Int): Int = get(x, y).gray
+  def grey(x: Int, y: Int): Int = get(x, y).value
 
   override def coords: Iterator[(Int, Int)] =
     Iterator.range(0, height).flatMap(y => Iterator.range(0, width).map(x => (x, y)))

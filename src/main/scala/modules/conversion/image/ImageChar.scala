@@ -1,6 +1,6 @@
 package modules.conversion.image
 
-import modules.loader.cell.Glyph
+import modules.conversion.image.cell.Glyph
 
 final class ImageChar(
                        val width: Int,

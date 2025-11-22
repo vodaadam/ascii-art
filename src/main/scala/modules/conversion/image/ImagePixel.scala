@@ -1,8 +1,6 @@
 package modules.conversion.image
 
-import modules.conversion.image.Image
-import modules.loader.ImagePixel
-import modules.loader.cell.Pixel
+import modules.conversion.image.cell.Pixel
 
 trait ImagePixel extends Image {
   type Elem <: Pixel
