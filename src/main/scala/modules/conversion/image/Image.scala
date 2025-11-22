@@ -1,5 +1,6 @@
-package modules.loader
+package modules.conversion.image
 
+import modules.loader.Image
 import modules.loader.cell.Cell
 
 trait Image {
@@ -13,7 +14,7 @@ trait Image {
 
   def coords: Iterator[(Int, Int)]
 
-//  def mapGeometry(f: (Int, Int) => (Int, Int), newWidth: Int, newHeight: Int): Image.Aux[Elem]
+  //  def mapGeometry(f: (Int, Int) => (Int, Int), newWidth: Int, newHeight: Int): Image.Aux[Elem]
 }
 
 object Image {

@@ -1,4 +1,4 @@
-package modules.loader
+package modules.conversion.image
 
 import modules.loader.cell.GreyPixel
 
@@ -19,7 +19,8 @@ final class ImageGrey(
       throw new IllegalArgumentException(s"Index out of bounds: ($x,$y) for $width x $height")
 
   override def get(x: Int, y: Int): GreyPixel = {
-    check(x, y); data(idx(x, y))
+    check(x, y);
+    data(idx(x, y))
   }
 
   /** 0..255 */
@@ -29,7 +30,7 @@ final class ImageGrey(
     Iterator.range(0, height).flatMap(y => Iterator.range(0, width).map(x => (x, y)))
 
   override def mapPixels(f: GreyPixel => GreyPixel): ImagePixel.Aux[GreyPixel] = {
-    val mapped = data.map(f) 
+    val mapped = data.map(f)
     new ImageGrey(width, height, mapped) // immutable new instance
   }
 }

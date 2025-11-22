@@ -1,7 +1,9 @@
 package modules.loader.cell
-import modules.loader.ImagePixel
+
+import modules.conversion.image.ImagePixel
 
 trait Pixel extends Cell
+
 final case class GreyPixel(gray: Int) extends Pixel {
   require(gray >= 0 && gray <= 255, s"Gray out of range: $gray")
 }

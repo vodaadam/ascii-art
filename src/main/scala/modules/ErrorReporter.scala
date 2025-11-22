@@ -1,6 +1,6 @@
 package modules
 
-import ascii_art.image.decoder.Decoder
+import modules.loader.decoder.Decoder
 
 object ErrorReporter {
   def unexpectedValueMessage(arg: String): String =

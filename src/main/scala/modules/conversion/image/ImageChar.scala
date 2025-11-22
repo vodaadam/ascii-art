@@ -1,4 +1,4 @@
-package modules.loader
+package modules.conversion.image
 
 import modules.loader.cell.Glyph
 
@@ -19,7 +19,8 @@ final class ImageChar(
       throw new IllegalArgumentException(s"Index out of bounds: ($x,$y) for $width x $height")
 
   override def get(x: Int, y: Int): Glyph = {
-    check(x, y); data(idx(x, y))
+    check(x, y);
+    data(idx(x, y))
   }
 
   override def coords: Iterator[(Int, Int)] =
@@ -38,7 +39,8 @@ final class ImageChar(
     while (y < height) {
       var x = 0
       while (x < width) {
-        sb.append(get(x, y).ch); x += 1
+        sb.append(get(x, y).ch);
+        x += 1
       }
       sb.append('\n');
       y += 1

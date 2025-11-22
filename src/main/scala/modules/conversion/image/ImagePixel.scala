@@ -1,5 +1,7 @@
-package modules.loader
+package modules.conversion.image
 
+import modules.conversion.image.Image
+import modules.loader.ImagePixel
 import modules.loader.cell.Pixel
 
 trait ImagePixel extends Image {

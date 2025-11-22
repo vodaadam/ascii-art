@@ -4,6 +4,7 @@ import modules.loader.decoder.{Decoder, DecoderJpg, DecoderPng}
 import modules.RawToken
 import modules.error_reporter.LoadError
 import modules.loader.source.{FromFile, ImageSource, RandomImage}
+import java.awt.image.BufferedImage // tady zmeneno
 
 object ImageLoadController {
 
@@ -57,11 +58,11 @@ object ImageLoadController {
     }
   }
 
-  def loadImage(token: RawToken): Either[LoadError, ImageRgb] = {
+  def loadImage(token: RawToken): Either[LoadError, BufferedImage] = {
     for {
       _ <- validate(token)
       source <- detectSource(token)
-      img <- source.load(defaultDecoders.toList)
+      img <- source.load(defaultDecoders.toList) 
     } yield img
   }
 }
