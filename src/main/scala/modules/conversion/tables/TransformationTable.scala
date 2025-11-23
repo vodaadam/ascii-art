@@ -7,7 +7,7 @@ import modules.error_reporter.ConversionError
 
 trait TransformationTable {
   def MaxGrey = 255
-  
+
   def map(g: GreyPixel): Char
   def mapImage(image: ImageGrey): Either[ConversionError, ImageChar] = {
     if (image == null)
@@ -15,24 +15,19 @@ trait TransformationTable {
     if (image.width <= 0 || image.height <= 0)
       return Left(ConversionError.EmptyInputImage)
 
-    val width = image.width
+    val width  = image.width
     val height = image.height
 
-    val builder = Vector.newBuilder[Glyph]
-    builder.sizeHint(width * height)
+    // projdeme všechny souřadnice přes image.coords (Iterator[(Int, Int)])
+    val glyphs: Vector[Glyph] =
+      image.coords
+        .map { case (x, y) =>
+          val grey: GreyPixel = image.get(x, y)
+          val ch              = map(grey)
+          Glyph(ch)
+        }
+        .toVector
 
-    var y = 0
-    while (y < height) {
-      var x = 0
-      while (x < width) {
-        val grey: GreyPixel = image.get(x, y)
-        val ch = map(grey)
-        builder += Glyph(ch)
-        x += 1
-      }
-      y += 1
-    }
-
-    Right(new ImageChar(width, height, builder.result()))
+    Right(new ImageChar(width, height, glyphs))
   }
 }

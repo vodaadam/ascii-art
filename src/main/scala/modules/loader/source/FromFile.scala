@@ -1,6 +1,5 @@
 package modules.loader.source
 
-import modules.RawToken
 import modules.error_reporter.LoadError
 import modules.error_reporter.LoadError.UnsupportedExtension
 import modules.loader.decoder.Decoder

@@ -4,7 +4,7 @@ import modules.conversion.image.ImageChar
 import modules.conversion.image.cell.Glyph
 import modules.error_reporter.FilterError
 
-final class ScaleFilter(override val value: Int) extends GeomFilter {
+final class ScaleFilter(override val value: Double) extends GeomFilter {
   private def MAX_SCALE = 10
 
   override def applyFilter(img: ImageChar): Either[FilterError, ImageChar] = {
@@ -29,8 +29,8 @@ final class ScaleFilter(override val value: Int) extends GeomFilter {
 
   private def upscale(img: ImageChar): Either[FilterError, ImageChar] = {
 
-    val newWidth = img.width * value
-    val newHeight = img.height * value
+    val newWidth = (img.width * value).toInt
+    val newHeight = (img.height * value).toInt
 
     if (newWidth * newHeight > 100000000)
       return Left(FilterError.InvalidDimensions(
@@ -42,10 +42,10 @@ final class ScaleFilter(override val value: Int) extends GeomFilter {
 
     var y = 0
     while (y < newHeight) {
-      val sy = y / value
+      val sy = (y / value).toInt
       var x = 0
       while (x < newWidth) {
-        val sx = x / value
+        val sx = (x / value).toInt
         builder += img.get(sx, sy)
         x += 1
       }
@@ -56,8 +56,8 @@ final class ScaleFilter(override val value: Int) extends GeomFilter {
   }
 
   private def downscale(img: ImageChar): Either[FilterError, ImageChar] = {
-    val newWidth = img.width / value
-    val newHeight = img.height / value
+    val newWidth = (img.width / value).toInt
+    val newHeight = (img.height / value).toInt
 
     if (newWidth <= 0 || newHeight <= 0)
       return Left(FilterError.InvalidDimensions(
@@ -69,10 +69,10 @@ final class ScaleFilter(override val value: Int) extends GeomFilter {
 
     var y = 0
     while (y < newHeight) {
-      val sy = y * value
+      val sy = (y * value).toInt
       var x = 0
       while (x < newWidth) {
-        val sx = x * value
+        val sx = (x * value).toInt
         builder += img.get(sx, sy)
         x += 1
       }

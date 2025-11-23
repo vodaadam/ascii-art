@@ -13,7 +13,6 @@ trait Image {
 
   def coords: Iterator[(Int, Int)]
 
-  //  def mapGeometry(f: (Int, Int) => (Int, Int), newWidth: Int, newHeight: Int): Image.Aux[Elem]
 }
 
 object Image {

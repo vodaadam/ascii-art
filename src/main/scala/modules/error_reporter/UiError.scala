@@ -1,0 +1,13 @@
+package modules.error_reporter
+
+sealed trait UiError extends Error
+object UiError {
+  case object MultipleImageArgs extends UiError
+
+  final case class UnsupportedExtension(ext: String) extends UiError
+  final case class TypeMismatch(msg: String) extends UiError
+  final case class InvalidNumberOfArguments(msg: String) extends UiError
+  final case class EmptyTransformationTable(msg: String) extends UiError
+  final case class UnsupportedTransformationTable(msg: String) extends UiError
+  case object MissingTableArg extends UiError
+}

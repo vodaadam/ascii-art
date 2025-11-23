@@ -35,23 +35,4 @@ final class ImageRgb(
     val mapped = data.map(f)
     new ImageRgb(width, height, mapped)
   }
-
-  def toGrey: ImageGrey = {
-    def clamp(v: Int): Int = if (v < 0) 0 else if (v > 255) 255 else v
-
-    val out = Vector.newBuilder[GreyPixel]
-    out.sizeHint(width * height)
-    var y = 0
-    while (y < height) {
-      var x = 0
-      while (x < width) {
-        val p = get(x, y)
-        val g = math.round(0.3 * p.r + 0.59 * p.g + 0.11 * p.b).toInt
-        out += GreyPixel(clamp(g))
-        x += 1
-      }
-      y += 1
-    }
-    new ImageGrey(width, height, out.result())
-  }
 }

@@ -22,10 +22,7 @@ final class ImageChar(
     check(x, y);
     data(idx(x, y))
   }
-
-  override def coords: Iterator[(Int, Int)] =
-    Iterator.range(0, height).flatMap(y => Iterator.range(0, width).map(x => (x, y)))
-
+  
 
   def mapChars(f: Char => Char): ImageChar = {
     val mapped = data.map(g => Glyph(f(g.ch)))

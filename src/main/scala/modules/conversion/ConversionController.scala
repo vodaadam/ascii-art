@@ -1,70 +1,23 @@
 package modules.conversion
 
 import modules.RawToken
-import modules.conversion.image.{ImageChar, ImageGrey, ImageRgb}
+import modules.conversion.image.{Image, ImageChar, ImageGrey, ImageRgb}
 import modules.error_reporter.ConversionError
 import modules.error_reporter.ConversionError.*
-import modules.conversion.image.cell.RgbPixel
+import modules.conversion.image.cell.{GreyPixel, RgbPixel}
 import modules.conversion.tables.{CustomLinearTable, DensityNonLinearTable, TransformationTable}
 
 import java.awt.image.BufferedImage
 
-class ConversionController {
+class ConversionController(private val transformationTable: TransformationTable) {
 
-  def chooseFromExistingsTable(tableName: String): Either[ConversionError, TransformationTable] = {
-    tableName.toLowerCase.trim match {
-      case "density" | "density-nonlinear" | "densitytable" =>
-        Right(new DensityNonLinearTable)
-
-      case "paulbourke" | "paul_bourke" | "paul-bourke" =>
-        Right(new PaulBourkeTable)
-
-      case _ =>
-        Left(ConversionError.UnsupportedTransformationTable(
-          "Unsupported table name: " + tableName
-        ))
-    }
-  }
-
-  private def detectTable(tokens: RawToken): Either[ConversionError, TransformationTable] = {
-    val args = tokens.toList
-
-    args.headOption match {
-      case Some("--custom-table") =>
-        args.lift(1) match {
-          case Some(table) if args.size == 2 =>
-            Right(CustomLinearTable(table.toCharArray.toVector))
-
-          case Some(_) =>
-            Left(ConversionError.InvalidNumberOfArguments(
-              "--custom-table takes exactly one argument (e.g. --custom-table \"@%#*+=-:. \")"
-            ))
-
-          case None =>
-            Left(ConversionError.EmptyTransformationTable(
-              "--custom-table requires a table as argument (e.g. --custom-table \"@%#*+=-:. \")"
-            ))
-        }
-
-      case Some("--table") =>
-        args.lift(1) match {
-          case Some(tableName) if args.size == 2 =>
-            chooseFromExistingsTable(tableName)
-
-          case Some(_) =>
-            Left(ConversionError.InvalidNumberOfArguments(
-              "--table takes exactly one argument (e.g. --table PaulBourke)"
-            ))
-
-          case None =>
-            Left(ConversionError.EmptyTransformationTable(
-              "--table requires a table name as argument (e.g. --table density-nonlinear)"
-            ))
-        }
-
-      case _ =>
-        Left(ConversionError.MissingTableArg)
-    }
+  private def validateImage[I <: Image](img: I): Either[ConversionError, I] = {
+    if (img == null)
+      Left(NullInputImage)
+    else if (img.width <= 0 || img.height <= 0)
+      Left(EmptyInputImage)
+    else
+      Right(img)
   }
 
 
@@ -72,46 +25,55 @@ class ConversionController {
     if (img == null)
       return Left(NullInputImage)
 
-    val width = img.getWidth
+    val width  = img.getWidth
     val height = img.getHeight
 
     if (width <= 0 || height <= 0)
       return Left(EmptyInputImage)
 
-    val pixelsBuilder = Vector.newBuilder[RgbPixel]
-    pixelsBuilder.sizeHint(width * height)
-
-    var y = 0
-    while (y < height) {
-      var x = 0
-      while (x < width) {
+    val pixelsIter: Iterator[RgbPixel] =
+      for {
+        y <- Iterator.range(0, height)
+        x <- Iterator.range(0, width)
+      } yield {
         val rgb = img.getRGB(x, y)
-        val r = (rgb >> 16) & 0xff
-        val g = (rgb >> 8) & 0xff
-        val b = rgb & 0xff
-        pixelsBuilder += RgbPixel(r, g, b)
-        x += 1
+        val r   = (rgb >> 16) & 0xff
+        val g   = (rgb >> 8) & 0xff
+        val b   = rgb & 0xff
+        RgbPixel(r, g, b)
       }
-      y += 1
-    }
 
-    val pixels = pixelsBuilder.result()
+    val pixels = pixelsIter.toVector
     Right(new ImageRgb(width, height, pixels))
   }
 
   def convertToGrey(img: ImageRgb): Either[ConversionError, ImageGrey] = {
-    if (img == null)
-      return Left(NullInputImage)
-    if (img.width <= 0 || img.height <= 0)
-      return Left(EmptyInputImage)
+    def clamp(v: Int): Int =
+      if (v < 0) 0
+      else if (v > 255) 255
+      else v
 
-    Right(img.toGrey)
+    validateImage(img).map { validImg =>
+      val width  = validImg.width
+      val height = validImg.height
+
+      val greyPixels: Vector[GreyPixel] =
+        validImg.coords
+          .map { case (x, y) =>
+            val p = validImg.get(x, y)
+            val g = math.round(0.3 * p.r + 0.59 * p.g + 0.11 * p.b).toInt
+            GreyPixel(clamp(g))
+          }
+          .toVector
+
+      new ImageGrey(width, height, greyPixels)
+    }
   }
 
-  def convertToAscii(img: ImageGrey, token: RawToken): Either[ConversionError, ImageChar] = {
-    for {
-      table <- detectTable(token)
-      img <- table.mapImage(img)
-    } yield img
+  def convertToAscii(img: ImageGrey): Either[ConversionError, ImageChar] = {
+    validateImage(img) match {
+      case Left(err) => Left(err)
+      case Right(validGrey) => transformationTable.mapImage(validGrey)
+    }
   }
 }
