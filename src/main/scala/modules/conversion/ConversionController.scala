@@ -2,17 +2,16 @@ package modules.conversion
 
 import modules.RawToken
 import modules.conversion.image.{ImageChar, ImageGrey, ImageRgb}
-import modules.error_reporter.{ConversionError, LoadError}
+import modules.error_reporter.ConversionError
 import modules.error_reporter.ConversionError.*
 import modules.conversion.image.cell.RgbPixel
 import modules.conversion.tables.{CustomLinearTable, DensityNonLinearTable, TransformationTable}
-import modules.loader.source.ImageSource
 
 import java.awt.image.BufferedImage
 
 class ConversionController {
 
-  private def chooseFromExistingsTable(tableName: String): Either[ConversionError, TransformationTable] = {
+  def chooseFromExistingsTable(tableName: String): Either[ConversionError, TransformationTable] = {
     tableName.toLowerCase.trim match {
       case "density" | "density-nonlinear" | "densitytable" =>
         Right(new DensityNonLinearTable)
@@ -22,7 +21,7 @@ class ConversionController {
 
       case _ =>
         Left(ConversionError.UnsupportedTransformationTable(
-          "Unsupported table name: "+ tableName
+          "Unsupported table name: " + tableName
         ))
     }
   }
@@ -56,7 +55,7 @@ class ConversionController {
             Left(ConversionError.InvalidNumberOfArguments(
               "--table takes exactly one argument (e.g. --table PaulBourke)"
             ))
-            
+
           case None =>
             Left(ConversionError.EmptyTransformationTable(
               "--table requires a table name as argument (e.g. --table density-nonlinear)"
@@ -73,7 +72,7 @@ class ConversionController {
     if (img == null)
       return Left(NullInputImage)
 
-    val width  = img.getWidth
+    val width = img.getWidth
     val height = img.getHeight
 
     if (width <= 0 || height <= 0)
@@ -106,10 +105,10 @@ class ConversionController {
     if (img.width <= 0 || img.height <= 0)
       return Left(EmptyInputImage)
 
-    Right(img.toGrey)  
+    Right(img.toGrey)
   }
 
-  def convertToAscii(img: ImageGrey, token : RawToken): Either[ConversionError, ImageChar] = {
+  def convertToAscii(img: ImageGrey, token: RawToken): Either[ConversionError, ImageChar] = {
     for {
       table <- detectTable(token)
       img <- table.mapImage(img)

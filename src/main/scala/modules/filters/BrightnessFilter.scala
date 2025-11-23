@@ -2,10 +2,11 @@ package modules.filters
 
 import modules.conversion.image.ImageGrey
 import modules.conversion.image.cell.GreyPixel
+import modules.error_reporter.FilterError
 
 final class BrightnessFilter(delta: Int) extends ToneFilter {
 
-  override def apply(img: ImageGrey): ImageGrey = {
+  override def applyFilter(img: ImageGrey): Either[FilterError,ImageGrey] = {
     val mapped = img.mapPixels { p =>
       val raw = p.value + delta
       val clamped =
@@ -15,7 +16,8 @@ final class BrightnessFilter(delta: Int) extends ToneFilter {
 
       GreyPixel(clamped)
     }
+
     
-    mapped.asInstanceOf[ImageGrey]
+    Right(mapped.asInstanceOf[ImageGrey])
   }
 }
