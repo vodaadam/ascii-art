@@ -1,7 +1,6 @@
 package modules.loader
 
 import modules.loader.decoder.{Decoder, DecoderJpg, DecoderPng}
-import modules.RawToken
 import modules.error_reporter.LoadError
 import modules.loader.source.{FromFile, ImageSource, RandomImage}
 

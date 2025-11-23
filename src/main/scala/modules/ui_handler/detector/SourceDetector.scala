@@ -2,9 +2,8 @@ package modules.ui_handler.detector
 
 import modules.error_reporter.UiError
 import modules.loader.source.{FromFile, ImageSource, RandomImage}
-import modules.ui_handler.detector.ArgsDetector
 
-object SourceDetector extends ArgsDetector[ImageSource] {
+final class SourceDetector extends ArgsDetector[ImageSource] {
   override def detect(args: List[String]): Either[UiError, ImageSource] = {
     args.headOption match {
       case Some("--image-random") if args.size == 1 =>

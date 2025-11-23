@@ -1,14 +1,10 @@
 package modules.ui_handler.detector
 
-import modules.RawToken
-import modules.conversion.image.Image
 import modules.conversion.tables.{CustomLinearTable, DensityNonLinearTable, TransformationTable}
 import modules.conversion.{ConversionController, PaulBourkeTable}
 import modules.error_reporter.UiError
-import modules.filters.{BrightnessFilter, Filter, InvertFilter, ScaleFilter}
-import modules.loader.source.{FromFile, ImageSource, RandomImage}
 
-object TableDetector extends ArgsDetector[TransformationTable]{
+final class TableDetector extends ArgsDetector[TransformationTable] {
   val tables: List[(String, () => TransformationTable)] = List(
     ("density", () => new DensityNonLinearTable),
     ("paulbourke", () => new PaulBourkeTable)

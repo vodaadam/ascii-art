@@ -3,9 +3,8 @@ package modules.ui_handler.detector
 import modules.conversion.image.Image
 import modules.error_reporter.UiError
 import modules.filters.{BrightnessFilter, Filter, InvertFilter, ScaleFilter}
-import modules.ui_handler.detector.ArgsDetector
 
-object FilterDetector extends ArgsDetector[Filter[_ <: Image, _ <: Image]] {
+final class FilterDetector extends ArgsDetector[Filter[_ <: Image, _ <: Image]] {
   override def detect(args: List[String]): Either[UiError, Filter[_ <: Image, _ <: Image]] = {
     args.headOption match {
       case Some("--invert") if args.size == 1 =>
