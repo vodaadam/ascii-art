@@ -1,12 +1,14 @@
 package modules.ui_handler
 
 import modules.RawToken
+import modules.conversion.image.Image
 import modules.conversion.tables.{CustomLinearTable, DensityNonLinearTable, TransformationTable}
 import modules.conversion.{ConversionController, PaulBourkeTable}
-import modules.error_reporter.{LoadError, UiError}
+import modules.error_reporter.UiError
 import modules.loader.source.{FromFile, ImageSource, RandomImage}
+import modules.filters.{BrightnessFilter, Filter, InvertFilter, ScaleFilter}
 
-object ArgsDetector {
+object TableDetector {
   val tables: List[(String, () => TransformationTable)] = List(
     ("density", () => new DensityNonLinearTable),
     ("paulbourke", () => new PaulBourkeTable)
@@ -14,7 +16,7 @@ object ArgsDetector {
 
   def buildConversionController(args: List[String]): Either[UiError, ConversionController] = {
     detectTable(args) match {
-      case Left(value) => 
+      case Left(value) =>
         Left(value)
       case Right(value) =>
         Right(ConversionController(value))
@@ -33,7 +35,7 @@ object ArgsDetector {
     }
   }
 
-  def detectTable(args : List[String]): Either[UiError, TransformationTable] = {
+  def detectTable(args: List[String]): Either[UiError, TransformationTable] = {
 
     args.headOption match {
       case Some("--custom-table") =>
@@ -72,30 +74,6 @@ object ArgsDetector {
         Left(UiError.MissingTableArg)
     }
   }
-
-  private def detectSource(tokens: RawToken): Either[LoadError, ImageSource] = {
-    val args = tokens.toList
-
-    args.headOption match {
-      case Some("--image-random") if args.size == 1 =>
-        Right(RandomImage())
-
-      case Some("--image") =>
-        args.lift(1) match {
-          case Some(path) if args.size == 2 => Right(FromFile(path))
-
-          case Some(_) => Left(LoadError.InvalidNumberOfArguments(
-            "--image takes exactly one argument (e.g. --image rocket.jpg)"
-          ))
-
-          case None => Left(LoadError.DecodeFailed(
-            "--image requires an image name as argument (e.g. --image rocket.jpg)"
-          ))
-        }
-
-      case _ =>
-        Left(LoadError.InvalidImageArg)
-    }
-  }
+  
 
 }
