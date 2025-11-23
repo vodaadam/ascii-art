@@ -1,4 +1,4 @@
-package modules.filters
+package modules.filters.geom_filters
 
 import modules.conversion.image.ImageChar
 import modules.conversion.image.cell.Glyph

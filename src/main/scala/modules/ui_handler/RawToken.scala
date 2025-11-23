@@ -1,4 +1,4 @@
-package modules
+package modules.ui_handler
 
 class RawToken {
   private var list: List[String] = List.empty[String]

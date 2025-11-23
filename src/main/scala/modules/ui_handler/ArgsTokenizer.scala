@@ -1,7 +1,6 @@
 package modules.ui_handler
 
 import modules.error_reporter.UiError
-import modules.RawToken
 
 object ArgsTokenizer {
   private val ParamPattern = "^--(.+)".r

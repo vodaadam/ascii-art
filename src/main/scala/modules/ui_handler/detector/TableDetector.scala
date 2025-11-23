@@ -34,35 +34,35 @@ final class TableDetector extends ArgsDetector[TransformationTable] {
   override def detect(args: List[String]): Either[UiError, TransformationTable] = {
 
     args.headOption match {
-      case Some("--custom-table") =>
+      case Some("custom-table") =>
         args.lift(1) match {
           case Some(table) if args.size == 2 =>
             Right(CustomLinearTable(table.toCharArray.toVector))
 
           case Some(_) =>
             Left(UiError.InvalidNumberOfArguments(
-              "--custom-table takes exactly one argument (e.g. --custom-table \"@%#*+=-:. \")"
+              "custom-table takes exactly one argument (e.g. --custom-table \"@%#*+=-:. \")"
             ))
 
           case None =>
             Left(UiError.EmptyTransformationTable(
-              "--custom-table requires a table as argument (e.g. --custom-table \"@%#*+=-:. \")"
+              "custom-table requires a table as argument (e.g. --custom-table \"@%#*+=-:. \")"
             ))
         }
 
-      case Some("--table") =>
+      case Some("table") =>
         args.lift(1) match {
           case Some(tableName) if args.size == 2 =>
             chooseFromTables(tableName)
 
           case Some(_) =>
             Left(UiError.InvalidNumberOfArguments(
-              "--table takes exactly one argument (e.g. --table PaulBourke)"
+              "table takes exactly one argument (e.g. --table PaulBourke)"
             ))
 
           case None =>
             Left(UiError.EmptyTransformationTable(
-              "--table requires a table name as argument (e.g. --table density-nonlinear)"
+              "table requires a table name as argument (e.g. --table density-nonlinear)"
             ))
         }
 

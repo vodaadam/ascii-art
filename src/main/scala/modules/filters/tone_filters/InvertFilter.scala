@@ -1,4 +1,4 @@
-package modules.filters
+package modules.filters.tone_filters
 
 import modules.conversion.image.ImageGrey
 import modules.conversion.image.cell.GreyPixel

@@ -2,6 +2,8 @@ package modules.filters
 
 import modules.conversion.image.{Image, ImageChar, ImageGrey}
 import modules.error_reporter.FilterError
+import modules.filters.geom_filters.GeomFilter
+import modules.filters.tone_filters.ToneFilter
 
 class FilterController {
   

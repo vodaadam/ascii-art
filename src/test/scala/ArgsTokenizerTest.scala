@@ -1,5 +1,4 @@
-import modules.RawToken
-import modules.ui_handler.ArgsTokenizer
+import modules.ui_handler.{ArgsTokenizer, RawToken}
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.EitherValues.*
 

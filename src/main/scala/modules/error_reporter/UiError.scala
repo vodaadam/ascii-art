@@ -11,6 +11,7 @@ object UiError {
   final case class UnsupportedTransformationTable(msg: String) extends UiError
   final case class EmptyFilter(msg: String) extends UiError
   final case class EmptySource(msg: String) extends UiError
+  final case class InvalidUiArgs(msg: String) extends UiError
   final case class UnexpectedValue(msg: String) extends UiError
   case object MissingTableArg extends UiError
   case object InvalidImageArg extends UiError

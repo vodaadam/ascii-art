@@ -3,6 +3,8 @@ package modules.filters
 import modules.conversion.image.{ImageChar, ImageGrey}
 import modules.conversion.image.cell.{Glyph, GreyPixel}
 import modules.error_reporter.FilterError
+import modules.filters.geom_filters.ScaleFilter
+import modules.filters.tone_filters.{BrightnessFilter, InvertFilter}
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 
