@@ -1,6 +1,7 @@
 package modules.ui_handler
 
-import modules.{ErrorReporter, RawToken}
+import modules.error_reporter.UiError
+import modules.RawToken
 
 object ArgsTokenizer {
   private val ParamPattern = "^--(.+)".r
@@ -18,9 +19,9 @@ object ArgsTokenizer {
           tokens += t
         case ValuePattern(value) =>
           if (tokens.nonEmpty) tokens.last.add(value)
-          else ErrorReporter.unexpectedValueThrow(value)
+          else UiError.UnexpectedValue(value)
         case _ =>
-          ErrorReporter.unexpectedValueThrow(arg)
+          UiError.UnexpectedValue(arg)
       }
     }
 

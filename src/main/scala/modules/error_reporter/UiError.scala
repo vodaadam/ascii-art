@@ -9,5 +9,10 @@ object UiError {
   final case class InvalidNumberOfArguments(msg: String) extends UiError
   final case class EmptyTransformationTable(msg: String) extends UiError
   final case class UnsupportedTransformationTable(msg: String) extends UiError
+  final case class EmptyFilter(msg: String) extends UiError
+  final case class EmptySource(msg: String) extends UiError
+  final case class UnexpectedValue(msg: String) extends UiError
   case object MissingTableArg extends UiError
+  case object InvalidImageArg extends UiError
+  case object InvalidFilterArg extends UiError
 }

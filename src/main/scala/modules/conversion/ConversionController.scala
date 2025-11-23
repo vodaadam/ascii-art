@@ -1,11 +1,10 @@
 package modules.conversion
 
-import modules.RawToken
 import modules.conversion.image.{Image, ImageChar, ImageGrey, ImageRgb}
 import modules.error_reporter.ConversionError
 import modules.error_reporter.ConversionError.*
 import modules.conversion.image.cell.{GreyPixel, RgbPixel}
-import modules.conversion.tables.{CustomLinearTable, DensityNonLinearTable, TransformationTable}
+import modules.conversion.tables.TransformationTable
 
 import java.awt.image.BufferedImage
 
@@ -25,7 +24,7 @@ class ConversionController(private val transformationTable: TransformationTable)
     if (img == null)
       return Left(NullInputImage)
 
-    val width  = img.getWidth
+    val width = img.getWidth
     val height = img.getHeight
 
     if (width <= 0 || height <= 0)
@@ -37,9 +36,9 @@ class ConversionController(private val transformationTable: TransformationTable)
         x <- Iterator.range(0, width)
       } yield {
         val rgb = img.getRGB(x, y)
-        val r   = (rgb >> 16) & 0xff
-        val g   = (rgb >> 8) & 0xff
-        val b   = rgb & 0xff
+        val r = (rgb >> 16) & 0xff
+        val g = (rgb >> 8) & 0xff
+        val b = rgb & 0xff
         RgbPixel(r, g, b)
       }
 
@@ -54,7 +53,7 @@ class ConversionController(private val transformationTable: TransformationTable)
       else v
 
     validateImage(img).map { validImg =>
-      val width  = validImg.width
+      val width = validImg.width
       val height = validImg.height
 
       val greyPixels: Vector[GreyPixel] =

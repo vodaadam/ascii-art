@@ -1,21 +1,21 @@
-package modules.ui_handler
+package modules.ui_handler.detector
 
 import modules.RawToken
 import modules.conversion.image.Image
 import modules.conversion.tables.{CustomLinearTable, DensityNonLinearTable, TransformationTable}
 import modules.conversion.{ConversionController, PaulBourkeTable}
 import modules.error_reporter.UiError
-import modules.loader.source.{FromFile, ImageSource, RandomImage}
 import modules.filters.{BrightnessFilter, Filter, InvertFilter, ScaleFilter}
+import modules.loader.source.{FromFile, ImageSource, RandomImage}
 
-object TableDetector {
+object TableDetector extends ArgsDetector[TransformationTable]{
   val tables: List[(String, () => TransformationTable)] = List(
     ("density", () => new DensityNonLinearTable),
     ("paulbourke", () => new PaulBourkeTable)
   )
 
   def buildConversionController(args: List[String]): Either[UiError, ConversionController] = {
-    detectTable(args) match {
+    detect(args) match {
       case Left(value) =>
         Left(value)
       case Right(value) =>
@@ -35,7 +35,7 @@ object TableDetector {
     }
   }
 
-  def detectTable(args: List[String]): Either[UiError, TransformationTable] = {
+  override def detect(args: List[String]): Either[UiError, TransformationTable] = {
 
     args.headOption match {
       case Some("--custom-table") =>
@@ -74,6 +74,4 @@ object TableDetector {
         Left(UiError.MissingTableArg)
     }
   }
-  
-
 }

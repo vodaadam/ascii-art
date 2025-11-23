@@ -18,6 +18,9 @@ final class ImageChar(
     if (x < 0 || y < 0 || x >= width || y >= height)
       throw new IllegalArgumentException(s"Index out of bounds: ($x,$y) for $width x $height")
 
+  override def coords: Iterator[(Int, Int)] =
+    Iterator.range(0, height).flatMap(y => Iterator.range(0, width).map(x => (x, y)))
+  
   override def get(x: Int, y: Int): Glyph = {
     check(x, y);
     data(idx(x, y))
