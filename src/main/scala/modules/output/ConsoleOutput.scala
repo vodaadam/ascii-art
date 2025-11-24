@@ -5,7 +5,7 @@ import modules.error_reporter.OutputError
 import modules.error_reporter.OutputError.*
 
 /** Prints ASCII image to the console. */
-final class ConsoleOutput extends Output[Unit] {
+final class ConsoleOutput extends Output {
 
   override def output(img: Image): Either[OutputError, Unit] = {
     if (img == null)

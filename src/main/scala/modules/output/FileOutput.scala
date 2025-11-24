@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets
  *
  * @param path path to the file, e.g. "output.txt"
  */
-final class FileOutput(path: String) extends Output[Unit] {
+final class FileOutput(path: String) extends Output {
 
   // Normalized path to the output file
   private val filePath = Paths.get(path)
