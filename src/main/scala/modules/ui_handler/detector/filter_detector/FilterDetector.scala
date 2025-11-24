@@ -1,14 +1,16 @@
-package modules.ui_handler.detector
+package modules.ui_handler.detector.filter_detector
 
 import modules.conversion.image.Image
 import modules.error_reporter.UiError
-import modules.filters.tone_filters.{BrightnessFilter, InvertFilter}
 import modules.filters.Filter
 import modules.filters.geom_filters.ScaleFilter
+import modules.filters.tone_filters.{BrightnessFilter, InvertFilter}
+import modules.ui_handler.detector.ArgsDetector
 
-final class FilterDetector extends ArgsDetector[Filter[_ <: Image, _ <: Image]] {
+class FilterDetector(detectors : ArgsDetector[Filter[_ <: Image, _ <: Image]) extends ArgsDetector[Filter[_ <: Image, _ <: Image]] {
   override def detect(args: List[String]): Either[UiError, Filter[_ <: Image, _ <: Image]] = {
     args.headOption match {
+      //jednotlivy casy udelat na tridy
       case Some("invert") if args.size == 1 =>
         Right(new InvertFilter)
 

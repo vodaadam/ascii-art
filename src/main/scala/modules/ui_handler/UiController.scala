@@ -9,6 +9,7 @@ import modules.filters.geom_filters.GeomFilter
 import modules.filters.tone_filters.ToneFilter
 import modules.loader.source.ImageSource
 import modules.output.Output
+import modules.ui_handler.detector.filter_detector.FilterDetector
 
 /** UI controller that validates user input. */
 final class UiController {

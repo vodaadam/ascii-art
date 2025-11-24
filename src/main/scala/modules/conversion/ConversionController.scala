@@ -8,6 +8,7 @@ import modules.conversion.tables.TransformationTable
 
 import java.awt.image.BufferedImage
 
+//presunout do ui 
 class ConversionController(private val transformationTable: TransformationTable) {
 
   private def validateImage[I <: Image](img: I): Either[ConversionError, I] = {
@@ -19,7 +20,9 @@ class ConversionController(private val transformationTable: TransformationTable)
       Right(img)
   }
 
-
+  
+  //trait convertor Convertor[S,T]
+  // convert to rgb uz nebudu mit loader bude vracet image rgb 
   def convertToRgb(img: BufferedImage): Either[ConversionError, ImageRgb] = {
     if (img == null)
       return Left(NullInputImage)
@@ -75,4 +78,5 @@ class ConversionController(private val transformationTable: TransformationTable)
       case Right(validGrey) => transformationTable.mapImage(validGrey)
     }
   }
+  //convert to String jeste 
 }

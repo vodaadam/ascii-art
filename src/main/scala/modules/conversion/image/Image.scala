@@ -1,5 +1,6 @@
 package modules.conversion.image
 
+//presunout vys 
 import modules.conversion.image.cell.Cell
 
 trait Image {
@@ -15,6 +16,7 @@ trait Image {
 
 }
 
-object Image {
-  type Aux[E <: Cell] = Image {type Elem = E}
-}
+//smazat at neni instance of 
+//object Image {
+//  type Aux[E <: Cell] = Image {type Elem = E}
+//}

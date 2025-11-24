@@ -12,8 +12,8 @@ final class InvertFilter extends ToneFilter {
     val mapped = img.mapPixels { p =>
       GreyPixel(White - p.value)
     }
-    
-    Right(mapped.asInstanceOf[ImageGrey])
+    //asInstanceOf -- smazat
+    Right(mapped[ImageGrey])
   }
 
 }

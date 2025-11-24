@@ -3,6 +3,8 @@ package modules.output
 import modules.conversion.image.{Image, ImageChar}
 import modules.error_reporter.OutputError
 
+
+//smazat
 class OutputController {
 
   /**

@@ -6,16 +6,11 @@ import modules.error_reporter.ConversionError
 
 
 trait TransformationTable {
-  def MaxGrey = 255
-
+  //smazat 
+  //vracet glyph
   def map(g: GreyPixel): Char
 
   def mapImage(image: ImageGrey): Either[ConversionError, ImageChar] = {
-    if (image == null)
-      return Left(ConversionError.NullInputImage)
-    if (image.width <= 0 || image.height <= 0)
-      return Left(ConversionError.EmptyInputImage)
-
     val width = image.width
     val height = image.height
 

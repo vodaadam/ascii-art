@@ -31,21 +31,5 @@ final class ImageChar(
     val mapped = data.map(g => Glyph(f(g.ch)))
     new ImageChar(width, height, mapped)
   }
-
-  //temporary
-  def render: String = {
-    val sb = new StringBuilder(height * (width + 1))
-    var y = 0
-    while (y < height) {
-      var x = 0
-      while (x < width) {
-        sb.append(get(x, y).ch);
-        x += 1
-      }
-      sb.append('\n');
-      y += 1
-    }
-    sb.toString()
-  }
 }
 
