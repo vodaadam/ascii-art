@@ -316,7 +316,6 @@ class FiltersTest extends AnyFunSuite with Matchers {
 
     res.right.get match {
       case grey: ImageGrey =>
-        // Just sanity check one pixel
         assert(greyAt(grey, 0, 0) == greyAt(img, 0, 0) + 10)
       case other =>
         fail(s"Expected ImageGrey, got $other")

@@ -6,6 +6,7 @@ import modules.conversion.tables.TransformationTable
 import modules.conversion.image.Image
 import modules.filters.Filter
 import modules.loader.source.ImageSource
+import modules.output.Output
 
 /** UI controller that validates user input. */
 final class UiController {
@@ -62,7 +63,7 @@ final class UiController {
     case src: ImageSource =>
       cfg.copy(sources = cfg.sources :+ src)
 
-    case out: String =>
+    case out: Output =>
       cfg.copy(outputs = cfg.outputs :+ out)
 
     case table: TransformationTable =>

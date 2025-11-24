@@ -15,7 +15,12 @@ final class FilterDetector extends ArgsDetector[Filter[_ <: Image, _ <: Image]] 
       case Some("brightness") =>
         args.lift(1) match {
           case Some(delta) if args.size == 2 =>
-            Right(new BrightnessFilter(delta.toInt))
+            try {
+              Right(new BrightnessFilter(delta.toInt))
+            } catch {
+              case _: NumberFormatException =>
+                Left(UiError.InvalidFilterArg)
+            }
 
           case Some(_) =>
             Left(UiError.InvalidNumberOfArguments(

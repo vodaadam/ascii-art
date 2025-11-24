@@ -1,4 +1,4 @@
-image: hseeberger/scala-sbt:latest
+image: sbtscala/scala-sbt:eclipse-temurin-17.0.10_1.10.5_3.4.2
 
 stages:
   - test
