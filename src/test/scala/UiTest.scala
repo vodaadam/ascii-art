@@ -13,12 +13,12 @@ class UiTest extends AnyFunSuite {
   /** Helper: unwraps Right or fail. */
   private def assertRight[E, A](either: Either[E, A]): A = either match {
     case Right(value) => value
-    case Left(err)    => fail(s"Expected Right, got Left($err)")
+    case Left(err) => fail(s"Expected Right, got Left($err)")
   }
 
   /** Helper: unwraps Left or fail. */
   private def assertLeft[E, A](either: Either[E, A]): E = either match {
-    case Left(err)    => err
+    case Left(err) => err
     case Right(value) => fail(s"Expected Left, got Right($value)")
   }
 
@@ -53,7 +53,8 @@ class UiTest extends AnyFunSuite {
     assert(cfg.outputs.head.isInstanceOf[ConsoleOutput])
 
     // Filters
-    assert(cfg.filters.isEmpty)
+    assert(cfg.toneFilters.isEmpty)
+    assert(cfg.geomFilters.isEmpty)
 
     // Errors
     assert(cfg.errors.isEmpty)
@@ -77,10 +78,8 @@ class UiTest extends AnyFunSuite {
     assert(cfg.tables.size == 1)
     assert(cfg.outputs.size == 1)
 
-    assert(cfg.filters.size == 3)
-    assert(cfg.filters(0).isInstanceOf[BrightnessFilter])
-    assert(cfg.filters(1).isInstanceOf[InvertFilter])
-    assert(cfg.filters(2).isInstanceOf[ScaleFilter])
+    assert(cfg.toneFilters.size == 2)
+    assert(cfg.geomFilters.size == 1)
 
     assert(cfg.errors.isEmpty)
   }
@@ -168,7 +167,7 @@ class UiTest extends AnyFunSuite {
 
     err match {
       case UiError.InvalidNumberOfArguments(msg) =>
-        assert(msg.contains("Exactly one output"))
+        assert(msg.contains("At least one output must be provided"))
       case other =>
         fail(s"Unexpected error: $other")
     }

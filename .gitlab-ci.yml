@@ -1,4 +1,4 @@
-image: sbtscala/scala-sbt:eclipse-temurin-17.0.10_1.10.5_3.4.2
+image: eclipse-temurin:17-jdk
 
 stages:
   - test
@@ -6,7 +6,9 @@ stages:
 test:
   stage: test
   script:
-    - sbt test
+    - apt-get update && apt-get install -y curl gnupg
+    - curl -L https://piccolo.link/sbt-1.10.5.tgz | tar zx
+    - ./sbt/bin/sbt test
   only:
     - main
     - develop

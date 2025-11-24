@@ -3,8 +3,10 @@ package modules.ui_handler
 import modules.ui_handler.detector.*
 import modules.error_reporter.UiError
 import modules.conversion.tables.TransformationTable
-import modules.conversion.image.Image
+import modules.conversion.image.{Image, ImageChar, ImageGrey}
 import modules.filters.Filter
+import modules.filters.geom_filters.GeomFilter
+import modules.filters.tone_filters.ToneFilter
 import modules.loader.source.ImageSource
 import modules.output.Output
 
@@ -69,9 +71,11 @@ final class UiController {
     case table: TransformationTable =>
       cfg.copy(tables = cfg.tables :+ table)
 
-    case f: Filter[_, _] =>
-      val typed = f.asInstanceOf[Filter[_ <: Image, _ <: Image]]
-      cfg.copy(filters = cfg.filters :+ typed)
+    case tf: ToneFilter =>
+      cfg.copy(toneFilters = cfg.toneFilters :+ tf)
+
+    case gf: GeomFilter =>
+      cfg.copy(geomFilters = cfg.geomFilters :+ gf)
 
     case err: UiError =>
       cfg.copy(errors = cfg.errors :+ err)
@@ -85,11 +89,11 @@ final class UiController {
   private def validateConfig(cfg: CliConfig): Either[UiError, CliConfig] = {
     if (cfg.sources.size != 1)
       return Left(UiError.InvalidNumberOfArguments("Exactly one image source must be provided"))
-    if (cfg.outputs.size != 1)
-      return Left(UiError.InvalidNumberOfArguments("Exactly one output must be provided"))
+    if (cfg.outputs.isEmpty)
+      return Left(UiError.InvalidNumberOfArguments("At least one output must be provided"))
     if (cfg.tables.size != 1)
       return Left(UiError.InvalidNumberOfArguments("Exactly one transformation table must be provided"))
-    if (cfg.errors.size != 0)
+    if (cfg.errors.nonEmpty)
       return Left(UiError.InvalidNumberOfArguments("Zero errors can occur during parsing"))
     Right(cfg)
   }
