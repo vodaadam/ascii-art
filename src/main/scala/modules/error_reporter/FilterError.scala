@@ -1,6 +1,5 @@
 package modules.error_reporter
 
-// ----- chybový ADT (pro testovatelnost) -----
 sealed trait FilterError extends Error
 
 object FilterError {

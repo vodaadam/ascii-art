@@ -6,7 +6,7 @@ trait LinearTable extends TransformationTable {
   /** Scale from darkest to brightest */
   def scale: Vector[Char]
 
-  private val NumBuckets = scale.length
+  protected lazy val NumBuckets: Int = scale.length
 
   def index(g: GreyPixel): Int = {
     val clamped = math.max(0, math.min(MaxGrey, g.value))

@@ -1,6 +1,5 @@
 package modules.error_reporter
 
-// ----- chybový ADT (pro testovatelnost) -----
 sealed trait LoadError extends Error
 object LoadError {
   case object NullInputSource extends LoadError
