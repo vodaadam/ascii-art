@@ -1,10 +1,10 @@
-package modules.filters.tone_filters
+package modules.filters
 
 import modules.filters.FilterError
 import modules.image.ImageGrey
 import modules.image.cell.GreyPixel
 
-final class BrightnessFilter(delta: Int) extends ToneFilter {
+final class BrightnessFilter(delta: Int) extends Filter[ImageGrey] {
 
   override def applyFilter(img: ImageGrey): Either[FilterError,ImageGrey] = {
     val mapped = img.mapPixels { p =>

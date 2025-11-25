@@ -1,27 +1,18 @@
-package modules.filters.geom_filters
+package modules.filters
 
 import modules.filters.FilterError
 import modules.image.ImageChar
 import modules.image.cell.Glyph
 
-final class ScaleFilter(val value: Double) extends GeomFilter {
+final class ScaleFilter(val value: Double) extends Filter[ImageChar] {
+
+  require(value > 0.0, s"Scale must be positive, got $value")
+  require(value <= MAX_SCALE, s"Scale must be <= $MAX_SCALE, got $value")
+
   private def MAX_SCALE = 10
 
-  override def applyFilter(img: ImageChar): Either[FilterError, ImageChar] = {
-    if (img == null)
-      return Left(FilterError.NullInputImage)
-
-    if (value > MAX_SCALE)
-      return Left(FilterError.ScaleIsTooHigh(
-        "Choosen scale is too high: " + value + " > " + MAX_SCALE + " (max allowed)"
-      ))
-    
-    if (value <= 0)
-      return Left(FilterError.InvalidScale(
-        "Scale must be positive: " + value
-      ))
-
-    if (value > 0) {
+  override def apply(img: ImageChar): Either[FilterError, ImageChar] = {
+    if (value >= 1) {
       return upscale(img)
     }
     downscale(img)

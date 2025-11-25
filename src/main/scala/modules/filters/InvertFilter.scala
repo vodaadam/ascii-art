@@ -1,14 +1,14 @@
-package modules.filters.tone_filters
+package modules.filters
 
 import modules.filters.FilterError
 import modules.image.ImageGrey
 import modules.image.cell.GreyPixel
 
-final class InvertFilter extends ToneFilter {
+final class InvertFilter extends Filter[ImageGrey] {
 
   private val White = 255
   
-  override def applyFilter(img: ImageGrey): Either[FilterError,ImageGrey] = {
+  override def apply(img: ImageGrey): Either[FilterError,ImageGrey] = {
     val mapped = img.mapPixels { p =>
       GreyPixel(White - p.value)
     }
