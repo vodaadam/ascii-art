@@ -1,23 +1,10 @@
-package modules.error_reporter
+package modules.output
 
 // ----- error ADT for output (for testability) -----
 sealed trait OutputError extends Error
 
-object OutputError {
-  /** Input image was null. */
-  case object NullInputImage extends OutputError
-
-  /** Image has zero width or height. */
-  case object EmptyInputImage extends OutputError
-
-  /**
-   * Image type is not supported by the given output implementation,
-   * e.g. a non-ImageChar image for ASCII output.
-   */
-  final case class UnsupportedImageType(msg: String) extends OutputError
-
-  /**
-   * Writing to a file has failed (I/O error, invalid path, etc.).
-   */
-  final case class FileWriteFailed(msg: String) extends OutputError
+object OutputError{
+  final case class FilePathExists(msg: String) extends OutputError
+  
+  final case class WriteFailed(msg: String) extends OutputError
 }

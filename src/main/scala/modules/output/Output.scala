@@ -1,8 +1,6 @@
 package modules.output
 
-import modules.conversion.image.Image
-import modules.error_reporter.OutputError
-
+import modules.image.{Image, ImageChar}
 
 
 trait Output {
@@ -11,5 +9,5 @@ trait Output {
    *
    * @return Either an OutputError or a successful result value.
    */
-  def output(img: Image): Either[OutputError, Unit]
+  def output(img: ImageChar): Either[OutputError, Unit]
 }

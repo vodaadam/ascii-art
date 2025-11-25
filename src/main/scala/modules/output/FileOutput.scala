@@ -1,8 +1,9 @@
 package modules.output
 
-import modules.conversion.image.{Image, ImageChar}
-import modules.error_reporter.OutputError
-import modules.error_reporter.OutputError.*
+import OutputError.*
+import modules.image.{Image, ImageChar}
+
+import java.io.IOException
 import java.nio.file.{Files, Paths}
 import java.nio.charset.StandardCharsets
 
@@ -13,35 +14,17 @@ import java.nio.charset.StandardCharsets
  */
 final class FileOutput(path: String) extends Output {
 
-  // Normalized path to the output file
-  private val filePath = Paths.get(path)
 
-  override def output(img: Image): Either[OutputError, Unit] = {
-    // Basic null check for safety
-    if (img == null)
-      return Left(NullInputImage)
-
-    img match {
-      case ch: ImageChar =>
-        if (ch.width == 0 || ch.height == 0)
-          Left(EmptyInputImage)
-        else {
-          // Try to save rendered ASCII image as UTF-8 text
-          try {
-            Files.writeString(filePath, ch.render, StandardCharsets.UTF_8)
-            Right(())
-          } catch {
-            case ex: Throwable =>
-              Left(FileWriteFailed(s"Failed to write file '$path': ${ex.getMessage}"))
-          }
-        }
-
-      case other =>
-        Left(
-          UnsupportedImageType(
-            s"FileOutput can only save ImageChar, got ${other.getClass.getSimpleName}"
-          )
-        )
+  override def output(img: ImageChar): Either[OutputError, Unit] = {
+    val filePath = Paths.get(path)
+    if (Files.exists(filePath))
+      return Left(FilePathExists("File $path already exists."))
+    try {
+      Files.writeString(filePath, img.toString, StandardCharsets.UTF_8)
+      Right(())
+    } catch {
+      case ex: IOException =>
+        Left(OutputError.WriteFailed(ex.getMessage))
     }
   }
 }
