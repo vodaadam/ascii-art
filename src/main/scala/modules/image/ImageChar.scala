@@ -1,14 +1,11 @@
 package modules.image
 
-import modules.image.cell.Glyph
-
 final class ImageChar(
                        val width: Int,
                        val height: Int,
-                       private val data: Vector[Glyph]
+                       private val data: Vector[Char]
                      ) extends Image {
-  type Elem = Glyph
-
+  
   require(width >= 0 && height >= 0, "Invalid dimensions")
   require(data.length == width * height, "Data size mismatch for char image")
 
@@ -21,15 +18,10 @@ final class ImageChar(
   override def coords: Iterator[(Int, Int)] =
     Iterator.range(0, height).flatMap(y => Iterator.range(0, width).map(x => (x, y)))
   
-  override def get(x: Int, y: Int): Glyph = {
+  override def get(x: Int, y: Int): Char = {
     check(x, y);
     data(idx(x, y))
   }
   
-
-  def mapChars(f: Char => Char): ImageChar = {
-    val mapped = data.map(g => Glyph(f(g.ch)))
-    new ImageChar(width, height, mapped)
-  }
 }
 

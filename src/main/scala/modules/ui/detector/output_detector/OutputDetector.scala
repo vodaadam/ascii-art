@@ -1,7 +1,7 @@
-package modules.ui_handler.detector
+package modules.ui.detector
 
-import modules.error_reporter.UiError
 import modules.output.{ConsoleOutput, FileOutput, Output}
+import modules.ui.UiError
 
 final class OutputDetector extends ArgsDetector[Output] {
   override def detect(args: List[String]): Either[UiError, Output] = args.headOption match {

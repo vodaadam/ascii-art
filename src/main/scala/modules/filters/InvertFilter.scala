@@ -1,8 +1,7 @@
 package modules.filters
 
 import modules.filters.FilterError
-import modules.image.ImageGrey
-import modules.image.cell.GreyPixel
+import modules.image.{GreyPixel, ImageGrey}
 
 final class InvertFilter extends Filter[ImageGrey] {
 

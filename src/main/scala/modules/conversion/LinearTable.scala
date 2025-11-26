@@ -1,8 +1,8 @@
 package modules.conversion
 
-import modules.image.cell.{Glyph, GreyPixel}
+import modules.image.GreyPixel
 
-trait LinearTable(val scale: Vector[Glyph]) extends TransformationTable {
+class LinearTable(val scale: Vector[Char]) extends TransformationTable {
   require(scale.nonEmpty, "Scale cannot be empty")
 
   /** Scale from darkest to brightest */
@@ -13,6 +13,6 @@ trait LinearTable(val scale: Vector[Glyph]) extends TransformationTable {
     (clamped * (NumBuckets - 1)) / g.MAX_VALUE
   }
 
-  override def map(g: GreyPixel): Glyph =
+  override def map(g: GreyPixel): Char =
     scale(index(g))
 }

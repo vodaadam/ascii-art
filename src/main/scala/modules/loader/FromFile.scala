@@ -1,7 +1,6 @@
 package modules.loader
 
-import modules.image.ImageRgb
-import modules.image.cell.RgbPixel
+import modules.image.{ImageRgb, RgbPixel}
 
 import java.awt.image.BufferedImage
 import java.io.File
@@ -9,8 +8,6 @@ import java.io.File
 abstract class FromFile(path: String) extends ImageSource {
   protected def decode(file : File) : Either[LoadError,BufferedImage] = ???
   protected final def toRgb(bufferedImage : BufferedImage) : Either[LoadError,ImageRgb] = {
-    if (bufferedImage == null)
-      return Left(LoadError.DecodeFailed("Decoder returned null BufferedImage"))
 
     val width = bufferedImage.getWidth
     val height = bufferedImage.getHeight
@@ -42,7 +39,7 @@ abstract class FromFile(path: String) extends ImageSource {
 
     if (!file.exists())
       return Left(LoadError.FileNotFound(path))
-    
+
     if (!file.exists())
       return Left(LoadError.FileNotFound(path))
 

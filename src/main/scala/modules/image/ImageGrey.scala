@@ -1,14 +1,11 @@
 package modules.image
 
-import modules.image.cell.GreyPixel
-
 final class ImageGrey(
                        val width: Int,
                        val height: Int,
                        private val data: Vector[GreyPixel]
                      ) extends ImagePixel {
-  type Elem = GreyPixel
-
+  
   require(width >= 0 && height >= 0, "Invalid dimensions")
   require(data.length == width * height, "Data size mismatch for grey image")
 

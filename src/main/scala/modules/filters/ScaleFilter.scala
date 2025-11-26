@@ -2,14 +2,11 @@ package modules.filters
 
 import modules.filters.FilterError
 import modules.image.ImageChar
-import modules.image.cell.Glyph
 
 final class ScaleFilter(val value: Double) extends Filter[ImageChar] {
 
   require(value > 0.0, s"Scale must be positive, got $value")
-  require(value <= MAX_SCALE, s"Scale must be <= $MAX_SCALE, got $value")
 
-  private def MAX_SCALE = 10
 
   override def apply(img: ImageChar): Either[FilterError, ImageChar] = {
     if (value >= 1) {
@@ -28,7 +25,7 @@ final class ScaleFilter(val value: Double) extends Filter[ImageChar] {
         "Image is too large after upscaling: " + newWidth + "x" + newHeight + "=" + newWidth * newHeight
       ))
 
-    val builder = Vector.newBuilder[Glyph]
+    val builder = Vector.newBuilder[Char]
     builder.sizeHint(newWidth * newHeight)
 
     var y = 0
@@ -55,7 +52,7 @@ final class ScaleFilter(val value: Double) extends Filter[ImageChar] {
         "Image cannot be scaled down to less than 1x1 pixels"
       ))
 
-    val builder = Vector.newBuilder[Glyph]
+    val builder = Vector.newBuilder[Char]
     builder.sizeHint(newWidth * newHeight)
 
     var y = 0

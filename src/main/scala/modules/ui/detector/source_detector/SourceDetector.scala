@@ -1,7 +1,7 @@
-package modules.ui_handler.detector
+package modules.ui.detector
 
-import modules.error_reporter.UiError
-import modules.loader.source.{FromFile, ImageSource, RandomImage}
+import modules.loader.{FromFile, ImageSource, RandomImage}
+import modules.ui.UiError
 
 final class SourceDetector extends ArgsDetector[ImageSource] {
   override def detect(args: List[String]): Either[UiError, ImageSource] = {

@@ -1,6 +1,6 @@
-package modules.image.cell
+package modules.image
 
-sealed trait Pixel extends Cell
+sealed trait Pixel
 
 final case class GreyPixel(value: Int) extends Pixel {
   val MAX_VALUE = 255

@@ -1,8 +1,8 @@
-package modules.ui_handler.detector
+package modules.ui.detector
 
-import modules.conversion.tables.{DensityNonLinearTable, TransformationTable}
-import modules.conversion.{ConversionController, PaulBourkeTable}
-import modules.error_reporter.UiError
+import modules.conversion.tables.DensityNonLinearTable
+import modules.conversion.{PaulBourkeTable, TransformationTable}
+import modules.ui.UiError
 
 final class TableDetector extends ArgsDetector[TransformationTable] {
   val tables: List[(String, () => TransformationTable)] = List(

@@ -1,14 +1,13 @@
 package modules.conversion
 
-import modules.image.cell.{Cell, Glyph, GreyPixel}
-import modules.image.{ImageChar, ImageGrey}
+import modules.image.{GreyPixel, ImageChar, ImageGrey}
 
 
 trait TransformationTable {
-  def map(g: GreyPixel): Glyph
+  protected def map(g: GreyPixel): Char
 
-  def mapImage(image: ImageGrey): Either[ConversionError, ImageChar] = {
-    val glyphs: Vector[Glyph] =
+  def mapImage(image: ImageGrey): ImageChar = {
+    val glyphs: Vector[Char] =
       image.coords
         .map { case (x, y) =>
           val grey: GreyPixel = image.get(x, y)
@@ -17,6 +16,6 @@ trait TransformationTable {
         }
         .toVector
 
-    Right(new ImageChar(image.width, image.height, glyphs))
+    new ImageChar(image.width, image.height, glyphs)
   }
 }

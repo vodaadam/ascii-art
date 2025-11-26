@@ -1,13 +1,11 @@
 package modules.loader
 
-import modules.image.ImageRgb
-import modules.image.cell.RgbPixel
+import modules.image.{ImageRgb, RgbPixel}
 
-final case class RandomImage() extends ImageSource {
-
-  private val width = 128
-  private val height = 128
-  private val seed = 12345L
+final class RandomImage(private val width: Int,
+                        private val height: Int,
+                        private val seed: Long
+                       ) extends ImageSource {
 
   override def load(): Either[LoadError, ImageRgb] = {
     val rnd = new scala.util.Random(seed)

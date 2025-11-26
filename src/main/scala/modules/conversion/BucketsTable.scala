@@ -1,6 +1,6 @@
 package modules.conversion
 
-import modules.image.cell.GreyPixel
+import modules.image.GreyPixel
 
 /** Scale from darkest to brightest */
 trait BucketsTable(val transformationSpec: Vector[Bucket]) extends TransformationTable {

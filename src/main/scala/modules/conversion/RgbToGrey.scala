@@ -1,17 +1,16 @@
 package modules.conversion
 
-import modules.image.{ImageRgb, ImageGrey}
-import modules.image.cell.GreyPixel
+import modules.image.{GreyPixel, ImageGrey, ImageRgb}
 
 object RgbToGrey {
 
-  def convert(img: ImageRgb): Either[ConversionError, ImageGrey] = {
+  def convert(img: ImageRgb): ImageGrey = {
     def clamp(v: Int): Int =
       if (v < 0) 0
       else if (v > 255) 255
       else v
 
-    val width  = img.width
+    val width = img.width
     val height = img.height
 
     val greyPixels: Vector[GreyPixel] =
@@ -22,12 +21,7 @@ object RgbToGrey {
           GreyPixel(clamp(g))
         }
         .toVector
-
-    try {
-      Right(new ImageGrey(width, height, greyPixels))
-    } catch {
-      case e: IllegalArgumentException =>
-        Left(ConversionError.InvalidImage(e.getMessage))
-    }
+        
+    new ImageGrey(width, height, greyPixels)
   }
 }
