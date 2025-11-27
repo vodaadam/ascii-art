@@ -1,4 +1,4 @@
-package modules.error_reporter
+package modules.ui
 
 sealed trait UiError extends Error
 object UiError {
@@ -14,7 +14,11 @@ object UiError {
   final case class EmptySource(msg: String) extends UiError
   final case class InvalidUiArgs(msg: String) extends UiError
   final case class UnexpectedValue(msg: String) extends UiError
+  final case class InvalidFilterArg(msg: String) extends UiError
+  final case class InvalidOutputArg(msg: String) extends UiError
+  final case class InvalidSourceArg(msg: String) extends UiError
+  final case class InvalidTableArg(msg: String) extends UiError
   case object MissingTableArg extends UiError
+  case object NotThisDetector extends UiError
   case object InvalidImageArg extends UiError
-  case object InvalidFilterArg extends UiError
 }

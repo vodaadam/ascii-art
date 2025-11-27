@@ -1,18 +1,10 @@
-package modules.filters
+package modules.ui
 
-import modules.filters.dispatchers._
+import modules.filters.dispatchers.*
+import modules.filters.{Filter, FilterError}
 import modules.image.Image
 
-class FilterController {
-
-  /**
-   * Vector of known filter dispatchers.
-   */
-  private val dispatchers: Vector[FilterDispatcher[_, _]] = Vector(
-    new BrightnessDispatcher,
-    new InvertDispatcher,
-    new ScaleDispatcher
-  )
+final class FilterController(val dispatchers: Vector[FilterDispatcher[_, _]]) {
 
   /**
    * Will try to apply filter to the given image in every dispatcher.
@@ -25,5 +17,5 @@ class FilterController {
       .collectFirst { case r@Right(_) => r }
       .getOrElse(Left(FilterError.InvalidParameterForFilter))
   }
-  }
 }
+

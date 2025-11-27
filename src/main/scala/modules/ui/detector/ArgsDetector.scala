@@ -1,6 +1,6 @@
-package modules.ui_handler.detector
+package modules.ui.detector
 
-import modules.error_reporter.UiError
+import modules.ui.UiError
 
 trait ArgsDetector[Out] {
   def detect(args: List[String]): Either[UiError, Out]
