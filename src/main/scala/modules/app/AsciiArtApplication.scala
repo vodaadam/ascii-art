@@ -1,18 +1,20 @@
 package modules.app
 
+import modules.filters.dispatchers.{BrightnessDispatcher, InvertDispatcher, ScaleDispatcher}
 import modules.ui.detector.filter_detector.*
 import modules.ui.detector.output_detector.*
 import modules.ui.detector.source_detector.*
 import modules.ui.detector.table_detector.*
 import modules.ui.model.ProgramPlan
-import modules.ui.{ProgramArgsController, UiError}
+import modules.ui.{FilterController, ProgramArgsController, UiError}
 
 object AsciiArtApplication {
 
   def main(args: Array[String]): Unit = {
     val sourcesExecutor = new SourcesDetectorExecutor(
       List(
-        new FromFileDetector,
+        new FromJpgDetector,
+        new FromPngDetector,
         new RandomImageDetector
       )
     )
@@ -47,6 +49,15 @@ object AsciiArtApplication {
       outputsExecutor
     )
 
+    val filterController = new FilterController(
+      Vector(
+        new BrightnessDispatcher,
+        new InvertDispatcher,
+        new ScaleDispatcher
+      )
+    )
+
+
     // parsin arguments to program paln
     argsController.parse(args.toList) match {
       case Left(err) =>
@@ -55,12 +66,14 @@ object AsciiArtApplication {
 
       case Right(plan) =>
         // starting core pipeline
-        AsciiArtCore.run(plan) match {
+        val asciiArtCore = AsciiArtCore(filterController)
+
+        asciiArtCore.run(plan) match {
           case Left(errMsg) =>
             Console.err.println(s"Error: $errMsg")
             sys.exit(1)
           case Right(_) =>
-            () 
+            ()
         }
     }
   }

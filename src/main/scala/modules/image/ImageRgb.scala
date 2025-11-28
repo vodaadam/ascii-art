@@ -4,7 +4,7 @@ final class ImageRgb(
                       val width: Int,
                       val height: Int,
                       private val data: Vector[RgbPixel]
-                    ) extends ImagePixel {
+                    ) extends ImagePixel[RgbPixel] {
 
   require(width >= 0 && height >= 0, "Invalid dimensions")
   require(data.length == width * height, "Data size mismatch for RGB image")

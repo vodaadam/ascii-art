@@ -5,7 +5,7 @@ import modules.image.{GreyPixel, ImageGrey}
 
 final class BrightnessFilter(delta: Int) extends Filter[ImageGrey] {
 
-  override def applyFilter(img: ImageGrey): Either[FilterError,ImageGrey] = {
+  override def apply(img: ImageGrey): Either[FilterError,ImageGrey] = {
     val mapped = img.mapPixels { p =>
       val raw = p.value + delta
       val clamped =

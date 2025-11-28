@@ -1,7 +1,6 @@
 package modules.image
 
-trait ImagePixel extends Image {
-  type Elem <: Pixel
+trait ImagePixel[P] extends Image {
 
-  def mapPixels(f: Elem => Elem): ImagePixel
+  def mapPixels(f: P => P): ImagePixel[P]
 }

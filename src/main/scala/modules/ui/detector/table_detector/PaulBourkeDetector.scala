@@ -1,7 +1,6 @@
 package modules.ui.detector.table_detector
 
-import modules.conversion.PaulBourkeTable
-import modules.ui.UiError
+import modules.conversion.{PaulBourkeTable, TransformationTable}
 
 final class PaulBourkeDetector
   extends NamedTableDetector("paulbourke") {

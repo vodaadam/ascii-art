@@ -4,7 +4,7 @@ final class ImageGrey(
                        val width: Int,
                        val height: Int,
                        private val data: Vector[GreyPixel]
-                     ) extends ImagePixel {
+                     ) extends ImagePixel[GreyPixel] {
   
   require(width >= 0 && height >= 0, "Invalid dimensions")
   require(data.length == width * height, "Data size mismatch for grey image")

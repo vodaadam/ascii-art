@@ -1,6 +1,7 @@
 package modules.conversion.converters
 
-import modules.image.{ImageGrey, ImageChar}
+import modules.conversion.TransformationTable
+import modules.image.{ImageChar, ImageGrey}
 
 final class GreyToAsciiConverter(table: TransformationTable)
   extends Converter[ImageGrey, ImageChar] {

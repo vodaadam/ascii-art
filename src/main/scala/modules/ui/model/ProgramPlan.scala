@@ -8,6 +8,6 @@ import modules.output.Output
 final case class ProgramPlan(
                               source: ImageSource,
                               table: TransformationTable,
-                              filters: Vector[Filter[_]],
+                              filters: Vector[Filter[?]],
                               outputs: Vector[Output]
                             )

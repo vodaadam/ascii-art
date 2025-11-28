@@ -1,14 +1,16 @@
 package modules.ui.detector.source_detector
 
-import modules.loader.{FromFile, ImageSource}
+import modules.loader.ImageSource
 import modules.ui.UiError
-import modules.ui.detector.ArgsDetector
+import modules.loader.FromJpg
 
-class FromFileDetector extends SourceDetector {
+class FromJpgDetector extends SourceDetector {
   override def detect(args: List[String]): Either[UiError, ImageSource] = {
     args match {
-      case "image" :: path :: Nil =>
-        Right(FromFile(path))
+      case "image" :: path :: Nil if path.toLowerCase.endsWith(".jpg") =>
+        Right(FromJpg(path))
+      case "image" :: _ :: Nil =>
+        Left(UiError.NotThisDetector)
       case "image" :: Nil =>
         Left(UiError.EmptySource("--image requires an image name as argument"))
       case _ =>

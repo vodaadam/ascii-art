@@ -1,7 +1,7 @@
 package modules.conversion
 
 final class DensityBucketsTable(
-                                 override val transformationSpec: Vector[Bucket] = Vector(
+                                 transformationSpec: Vector[Bucket] = Vector(
                                    Bucket(0, 10, '@'),
                                    Bucket(10, 25, '#'),
                                    Bucket(25, 45, '%'),

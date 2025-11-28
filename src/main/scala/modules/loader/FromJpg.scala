@@ -4,7 +4,7 @@ import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
 
-final case class FromJpg(override val path: String) extends FromFile(path) {
+final case class FromJpg(path: String) extends FromFile(path) {
 
   override protected def decode(file: File): Either[LoadError, BufferedImage] = {
     val name = file.getName.toLowerCase

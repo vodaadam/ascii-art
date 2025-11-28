@@ -14,13 +14,13 @@ import java.nio.charset.StandardCharsets
  */
 final class FileOutput(path: String) extends Output {
 
-
   override def output(string: String): Either[OutputError, Unit] = {
     val filePath = Paths.get(path)
     if (Files.exists(filePath))
-      return Left(FilePathExists("File $path already exists."))
+      return Left(FilePathExists(s"File $path already exists.")) 
+
     try {
-      Files.writeString(string)
+      Files.writeString(filePath, string, StandardCharsets.UTF_8) 
       Right(())
     } catch {
       case ex: IOException =>

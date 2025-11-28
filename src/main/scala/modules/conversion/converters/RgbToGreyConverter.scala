@@ -1,7 +1,6 @@
 package modules.conversion.converters
 
-import modules.image.{ImageRgb, ImageGrey}
-import modules.image.cell.GreyPixel
+import modules.image.{GreyPixel, ImageGrey, ImageRgb, Pixel}
 
 final class RgbToGreyConverter extends Converter[ImageRgb, ImageGrey] {
 

@@ -8,8 +8,11 @@ object ArgsTokenizer {
     import scala.collection.mutable.ListBuffer
 
     val chunks = ListBuffer.empty[ListBuffer[String]]
+    var error: Option[UiError] = None
 
-    for (arg <- args) {
+    val it = args.iterator
+    while (it.hasNext && error.isEmpty) {
+      val arg = it.next()
       arg match {
         case ParamPattern(name) =>
           chunks += ListBuffer(name)
@@ -18,15 +21,17 @@ object ArgsTokenizer {
           if (chunks.nonEmpty) {
             chunks.last += value
           } else {
-            return Left(UiError.UnexpectedValue(value))
+            error = Some(UiError.UnexpectedValue(value))
           }
 
         case _ =>
-          return Left(UiError.UnexpectedValue(arg))
+          error = Some(UiError.UnexpectedValue(arg))
       }
     }
 
-    Right(chunks.map(_.toList).toList)
+    error match {
+      case Some(e) => Left(e)
+      case None => Right(chunks.map(_.toList).toList)
+    }
   }
-}
 }
