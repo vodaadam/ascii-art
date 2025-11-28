@@ -6,8 +6,10 @@ import java.awt.image.BufferedImage
 import java.io.File
 
 abstract class FromFile(path: String) extends ImageSource {
-  protected def decode(file : File) : Either[LoadError,BufferedImage] = ???
-  protected final def toRgb(bufferedImage : BufferedImage) : Either[LoadError,ImageRgb] = {
+  protected def decode(file: File): Either[LoadError, BufferedImage]
+
+  // i did not put it into convertors, because I would expose BufferedImage to the conversion module
+  protected final def toRgb(bufferedImage: BufferedImage): Either[LoadError, ImageRgb] = {
 
     val width = bufferedImage.getWidth
     val height = bufferedImage.getHeight
@@ -34,6 +36,7 @@ abstract class FromFile(path: String) extends ImageSource {
         Left(LoadError.DecodeFailed(e.getMessage))
     }
   }
+
   final override def load(): Either[LoadError, ImageRgb] = {
     val file = new File(path)
 

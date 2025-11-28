@@ -1,10 +1,8 @@
 package modules.conversion
 
-import modules.conversion.image.{ImageRgb, ImageGrey, ImageChar}
-import modules.conversion.image.cell.{RgbPixel, GreyPixel, Glyph}
-import modules.conversion.tables.{CustomLinearTable, DensityNonLinearTable, LinearTable}
-import modules.error_reporter.ConversionError
-import modules.error_reporter.ConversionError._
+import modules.conversion.tables.DensityNonLinearTable
+import ConversionError._
+import modules.image.{GreyPixel, ImageChar, ImageGrey, ImageRgb, RgbPixel}
 
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.EitherValues._
@@ -100,10 +98,10 @@ class ConversionControllerSpec extends AnyFunSuite {
 
   test("ImageChar - width, height and get/coords should be consistent") {
     val glyphs = Vector(
-      Glyph('A'),
-      Glyph('B'),
-      Glyph('C'),
-      Glyph('D')
+      Char('A'),
+      Char('B'),
+      Char('C'),
+      Char('D')
     )
     val img = new ImageChar(2, 2, glyphs)
 
@@ -113,10 +111,10 @@ class ConversionControllerSpec extends AnyFunSuite {
     val coords = img.coords.toList
     assert(coords.sorted == List((0, 0), (1, 0), (0, 1), (1, 1)).sorted)
 
-    assert(img.get(0, 0) == Glyph('A'))
-    assert(img.get(1, 0) == Glyph('B'))
-    assert(img.get(0, 1) == Glyph('C'))
-    assert(img.get(1, 1) == Glyph('D'))
+    assert(img.get(0, 0) == Char('A'))
+    assert(img.get(1, 0) == Char('B'))
+    assert(img.get(0, 1) == Char('C'))
+    assert(img.get(1, 1) == Char('D'))
   }
 
   // ---------------------------------------------------------------------------
@@ -199,10 +197,10 @@ class ConversionControllerSpec extends AnyFunSuite {
     assert(ascii.width == 2)
     assert(ascii.height == 2)
 
-    val Glyph(c00) = ascii.get(0, 0)
-    val Glyph(c10) = ascii.get(1, 0)
-    val Glyph(c01) = ascii.get(0, 1)
-    val Glyph(c11) = ascii.get(1, 1)
+    val Char(c00) = ascii.get(0, 0)
+    val Char(c10) = ascii.get(1, 0)
+    val Char(c01) = ascii.get(0, 1)
+    val Char(c11) = ascii.get(1, 1)
 
     // Just sanity check: characters must be from the provided scale
     val set = Set(c00, c10, c01, c11)
@@ -338,10 +336,10 @@ class ConversionControllerSpec extends AnyFunSuite {
     assert(ascii.width == 2)
     assert(ascii.height == 2)
 
-    val Glyph(c00) = ascii.get(0, 0)
-    val Glyph(c10) = ascii.get(1, 0)
-    val Glyph(c01) = ascii.get(0, 1)
-    val Glyph(c11) = ascii.get(1, 1)
+    val Char(c00) = ascii.get(0, 0)
+    val Char(c10) = ascii.get(1, 0)
+    val Char(c01) = ascii.get(0, 1)
+    val Char(c11) = ascii.get(1, 1)
 
     // All characters must be from PaulBourke scale
     val bourkeScale = new PaulBourkeTable().scale.toSet
@@ -362,9 +360,9 @@ class ConversionControllerSpec extends AnyFunSuite {
 
     val ascii = controller.convertToAscii(grey).value
 
-    val Glyph(c0) = ascii.get(0, 0)
-    val Glyph(c1) = ascii.get(1, 0)
-    val Glyph(c2) = ascii.get(2, 0)
+    val Char(c0) = ascii.get(0, 0)
+    val Char(c1) = ascii.get(1, 0)
+    val Char(c2) = ascii.get(2, 0)
 
     assert(c0 == '@') // from first bucket
     assert(c2 == ' ') // from last bucket
@@ -384,9 +382,9 @@ class ConversionControllerSpec extends AnyFunSuite {
 
     val ascii = controller.convertToAscii(grey).value
 
-    val Glyph(c0) = ascii.get(0, 0)
-    val Glyph(c1) = ascii.get(1, 0)
-    val Glyph(c2) = ascii.get(2, 0)
+    val Char(c0) = ascii.get(0, 0)
+    val Char(c1) = ascii.get(1, 0)
+    val Char(c2) = ascii.get(2, 0)
 
     assert(c0 == '.') // darkest
     assert(c2 == '*') // brightest
@@ -414,7 +412,7 @@ class ConversionControllerSpec extends AnyFunSuite {
     // Sanity: all glyphs must be from the PaulBourke table
     val scaleSet = table.scale.toSet
     ascii.coords.foreach { case (x, y) =>
-      val Glyph(c) = ascii.get(x, y)
+      val Char(c) = ascii.get(x, y)
       assert(scaleSet.contains(c))
     }
   }
@@ -434,7 +432,7 @@ class ConversionControllerSpec extends AnyFunSuite {
     val chars =
       ascii.coords
         .map { case (x, y) =>
-          val Glyph(c) = ascii.get(x, y); c
+          val Char(c) = ascii.get(x, y); c
         }
         .toSet
 
@@ -458,7 +456,7 @@ class ConversionControllerSpec extends AnyFunSuite {
     val chars =
       ascii.coords
         .map { case (x, y) =>
-          val Glyph(c) = ascii.get(x, y); c
+          val Char(c) = ascii.get(x, y); c
         }
         .toSet
 

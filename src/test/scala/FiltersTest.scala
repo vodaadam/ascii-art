@@ -1,10 +1,7 @@
 package modules.filters
 
-import modules.conversion.image.{ImageChar, ImageGrey}
-import modules.conversion.image.cell.{Glyph, GreyPixel}
-import modules.error_reporter.FilterError
-import modules.filters.geom_filters.ScaleFilter
-import modules.filters.tone_filters.{BrightnessFilter, InvertFilter}
+import modules.image.{GreyPixel, ImageChar, ImageGrey}
+import modules.ui.FilterController
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 
@@ -34,7 +31,7 @@ class FiltersTest extends AnyFunSuite with Matchers {
       'E', 'F', 'G', 'H',
       'I', 'J', 'K', 'L',
       'M', 'N', 'O', 'P'
-    ).map(Glyph.apply)
+    ).map(Char.apply)
 
     new ImageChar(4, 4, chars)
   }

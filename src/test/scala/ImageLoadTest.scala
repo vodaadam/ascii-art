@@ -1,7 +1,5 @@
 package modules.loader
 
-import modules.error_reporter.LoadError
-import modules.loader.source.{ImageSource, FromFile, RandomImage}
 import modules.loader.decoder.{Decoder, DecoderPng, DecoderJpg}
 
 import org.scalatest.funsuite.AnyFunSuite

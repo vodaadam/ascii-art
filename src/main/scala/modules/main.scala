@@ -1,8 +1,6 @@
 package app
 
-import modules.filters.FilterController
-import modules.output.OutputController
-import modules.ui_handler.UiController
+import modules.ui.FilterController
 
 object Main {
 

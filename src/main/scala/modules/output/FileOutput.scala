@@ -15,12 +15,12 @@ import java.nio.charset.StandardCharsets
 final class FileOutput(path: String) extends Output {
 
 
-  override def output(img: ImageChar): Either[OutputError, Unit] = {
+  override def output(string: String): Either[OutputError, Unit] = {
     val filePath = Paths.get(path)
     if (Files.exists(filePath))
       return Left(FilePathExists("File $path already exists."))
     try {
-      Files.writeString(filePath, img.toString, StandardCharsets.UTF_8)
+      Files.writeString(string)
       Right(())
     } catch {
       case ex: IOException =>

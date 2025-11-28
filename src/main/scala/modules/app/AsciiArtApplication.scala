@@ -1,0 +1,89 @@
+package modules.app
+
+import modules.ui.detector.filter_detector.*
+import modules.ui.detector.output_detector.*
+import modules.ui.detector.source_detector.*
+import modules.ui.detector.table_detector.*
+import modules.ui.model.ProgramPlan
+import modules.ui.{ProgramArgsController, UiError}
+
+object AsciiArtApplication {
+
+  def main(args: Array[String]): Unit = {
+    val sourcesExecutor = new SourcesDetectorExecutor(
+      List(
+        new FromFileDetector,
+        new RandomImageDetector
+      )
+    )
+
+    val tablesExecutor = new TablesDetectorExecutor(
+      List(
+        new PaulBourkeDetector,
+        new DensityBucketsDetector,
+        new CustomTableDetector
+      )
+    )
+
+    val filtersExecutor = new FiltersDetectorExecutor(
+      List(
+        new BrightnessDetector,
+        new InvertDetector,
+        new ScaleDetector
+      )
+    )
+
+    val outputsExecutor = new OutputsDetectorExecutor(
+      List(
+        new ConsoleOutputDetector,
+        new FileOutputDetector
+      )
+    )
+
+    val argsController = new ProgramArgsController(
+      sourcesExecutor,
+      tablesExecutor,
+      filtersExecutor,
+      outputsExecutor
+    )
+
+    // parsin arguments to program paln
+    argsController.parse(args.toList) match {
+      case Left(err) =>
+        printUiError(err)
+        sys.exit(1)
+
+      case Right(plan) =>
+        // starting core pipeline
+        AsciiArtCore.run(plan) match {
+          case Left(errMsg) =>
+            Console.err.println(s"Error: $errMsg")
+            sys.exit(1)
+          case Right(_) =>
+            () 
+        }
+    }
+  }
+
+  private def printUiError(err: UiError): Unit = {
+    val msg = err match {
+      case UiError.UnexpectedValue(v) =>
+        s"Unexpected argument value: '$v'"
+      case UiError.InvalidFilterArg(m)  => m
+      case UiError.InvalidOutputArg(m)  => m
+      case UiError.InvalidSourceArg(m)  => m
+      case UiError.InvalidTableArg(m)   => m
+      case UiError.EmptySource(m)       => m
+      case UiError.MissingTableArg      => "Missing --table argument"
+      case UiError.MultipleImageArgs    => "Multiple image arguments provided"
+      case UiError.EmptyOutput(m)       => m
+      case UiError.EmptyFilter(m)       => m
+      case UiError.InvalidUiArgs(m)     => m
+      case UiError.UnknownArgument(m)   => s"Unknown argument (or combination): $m"
+      case UiError.NotThisDetector      => "Internal error: NotThisDetector surfaced too high"
+      case other                        => other.toString
+    }
+
+    Console.err.println(s"UI error: $msg")
+  }
+}

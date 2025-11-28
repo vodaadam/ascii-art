@@ -5,9 +5,9 @@ import modules.image.{Image, ImageChar}
 
 trait Output {
   /**
-   * Performs output operation for the given image.
+   * Performs output operation for the given string.
    *
    * @return Either an OutputError or a successful result value.
    */
-  def output(img: ImageChar): Either[OutputError, Unit]
+  def output(string : String): Either[OutputError, Unit]
 }

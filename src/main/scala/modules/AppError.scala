@@ -1,8 +1,9 @@
-package modules.error_reporter
+package modules
 
 import modules.conversion.ConversionError
 import modules.filters.FilterError
 import modules.loader.LoadError
+import modules.output.OutputError
 import modules.ui.UiError
 
 sealed trait AppError

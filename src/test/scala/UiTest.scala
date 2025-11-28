@@ -1,12 +1,13 @@
-import modules.ui_handler.{CliConfig, UiController}
-import modules.ui_handler.detector.*
-import modules.error_reporter.UiError
-import modules.loader.source.{FromFile, RandomImage}
-import modules.conversion.tables.{CustomLinearTable, DensityNonLinearTable}
-import modules.filters.tone_filters.{BrightnessFilter, InvertFilter}
-import modules.filters.geom_filters.ScaleFilter
+import modules.ui.UiError
+import modules.ui.detector.*
+import modules.conversion.tables.DensityNonLinearTable
+import modules.filters.{BrightnessFilter, InvertFilter, ScaleFilter}
+import modules.loader.{FromFile, RandomImage}
 import modules.output.{ConsoleOutput, FileOutput}
-import modules.ui_handler.detector.filter_detector.FilterDetector
+import modules.ui.detector.filter_detector.FilterDetector
+import modules.ui.detector.output_detector.OutputDetector
+import modules.ui.detector.source_detector.SourceDetector
+import modules.ui.detector.table_detector.TableDetector
 import org.scalatest.funsuite.AnyFunSuite
 
 class UiTest extends AnyFunSuite {
