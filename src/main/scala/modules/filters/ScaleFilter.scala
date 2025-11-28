@@ -1,11 +1,10 @@
 package modules.filters
 
-import modules.filters.FilterError
 import modules.image.ImageChar
 
 final class ScaleFilter(val value: Double) extends Filter[ImageChar] {
 
-  require(value > 0.0, s"Scale must be positive, got $value")
+  require(value > 0.1, s"Scale must be positive and bigger than 0.1, got $value")
 
 
   override def apply(img: ImageChar): Either[FilterError, ImageChar] = {

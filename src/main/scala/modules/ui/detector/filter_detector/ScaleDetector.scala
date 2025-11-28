@@ -16,8 +16,10 @@ final class ScaleDetector extends FilterDetector {
               Right(filter)
             }
             catch {
-              case _: NumberFormatException =>
-                Left(UiError.InvalidFilterArg("Invalid scale factor. Scale factor cannot be:" + args(1)))
+              case _: IllegalArgumentException =>
+                Left(UiError.InvalidFilterArg(
+                  s"Invalid scale factor. Scale must be > 0.1, got '$factor'"
+                ))
             }
 
           case None =>
