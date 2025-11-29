@@ -13,7 +13,7 @@ abstract class FromFile(path: String) extends ImageSource {
 
     val width = bufferedImage.getWidth
     val height = bufferedImage.getHeight
-
+    
     val pixelsIter: Iterator[RgbPixel] =
       for {
         y <- Iterator.range(0, height)

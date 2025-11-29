@@ -1,10 +1,8 @@
 package modules.ui
 
 import modules.conversion.TransformationTable
-import modules.image.ImageChar
 import modules.loader.ImageSource
 import modules.output.Output
-import modules.ui.UiError
 import modules.ui.model.UiCommand.*
 import modules.ui.model.{ProgramPlan, UiCommand}
 

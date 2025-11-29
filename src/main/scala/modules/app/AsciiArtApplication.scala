@@ -80,21 +80,23 @@ object AsciiArtApplication {
 
   private def printUiError(err: UiError): Unit = {
     val msg = err match {
+      case UiError.MultipleImageSources => "Multiple image sources provided only one allowed"
+      case UiError.MissingImageSource => "Missing image source"
       case UiError.UnexpectedValue(v) =>
         s"Unexpected argument value: '$v'"
-      case UiError.InvalidFilterArg(m)  => m
-      case UiError.InvalidOutputArg(m)  => m
-      case UiError.InvalidSourceArg(m)  => m
-      case UiError.InvalidTableArg(m)   => m
-      case UiError.EmptySource(m)       => m
-      case UiError.MissingTableArg      => "Missing --table argument"
-      case UiError.MultipleImageArgs    => "Multiple image arguments provided"
-      case UiError.EmptyOutput(m)       => m
-      case UiError.EmptyFilter(m)       => m
-      case UiError.InvalidUiArgs(m)     => m
-      case UiError.UnknownArgument(m)   => s"Unknown argument (or combination): $m"
-      case UiError.NotThisDetector      => "Internal error: NotThisDetector surfaced too high"
-      case other                        => other.toString
+      case UiError.InvalidFilterArg(m) => m
+      case UiError.InvalidOutputArg(m) => m
+      case UiError.InvalidSourceArg(m) => m
+      case UiError.InvalidTableArg(m) => m
+      case UiError.EmptySource(m) => m
+      case UiError.MissingTableArg => "Missing --table argument"
+      case UiError.MultipleImageArgs => "Multiple image arguments provided"
+      case UiError.EmptyOutput(m) => m
+      case UiError.EmptyFilter(m) => m
+      case UiError.InvalidUiArgs(m) => m
+      case UiError.UnknownArgument(m) => s"Unknown argument (or combination): $m"
+      case UiError.NotThisDetector => "Internal error: NotThisDetector surfaced too high"
+      case other => other.toString
     }
 
     Console.err.println(s"UI error: $msg")

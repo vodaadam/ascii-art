@@ -3,7 +3,6 @@ package modules.app
 import modules.ui.model.ProgramPlan
 import modules.loader.LoadError
 import modules.filters.{Filter, FilterError}
-import modules.filters.dispatchers._
 import modules.image.{Image, ImageGrey, ImageChar}
 import modules.conversion.converters._
 import modules.output.{Output, OutputError}

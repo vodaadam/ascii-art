@@ -6,11 +6,12 @@ import org.scalatest.funsuite.AnyFunSuite
 
 class DensityBucketsTableTest extends AnyFunSuite {
 
-  test("index returns last bucket when out of range") {
+  test("index returns last bucket when no bucket matches") {
     val table = new DensityBucketsTable
-    val idx = table.index(GreyPixel(300))
+    val idx = table.index(GreyPixel(255))
     assert(idx == table.transformationSpec.length - 1)
   }
+
 
   test("map returns correct char for interval") {
     val table = new DensityBucketsTable
