@@ -4,11 +4,19 @@ import modules.filters.dispatchers.*
 import modules.filters.{Filter, FilterError}
 import modules.image.Image
 
+/**
+ * Applies filters using dispatchers.
+ *
+ * @param dispatchers filter dispatchers list
+ */
 final class FilterController(val dispatchers: Vector[FilterDispatcher]) {
 
   /**
-   * Will try to apply filter to the given image in every dispatcher.
-   * If none succeed, returns InvalidParameterForFilter error.
+   * Tries all dispatchers for filter.
+   *
+   * @param filter filter instance
+   * @param img    input image
+   * @return filtered image or error
    */
   def applyFilter(filter: Filter[?], img: Image): Either[FilterError, Image] = {
     dispatchers
@@ -18,4 +26,3 @@ final class FilterController(val dispatchers: Vector[FilterDispatcher]) {
       .getOrElse(Left(FilterError.InvalidParameterForFilter))
   }
 }
-

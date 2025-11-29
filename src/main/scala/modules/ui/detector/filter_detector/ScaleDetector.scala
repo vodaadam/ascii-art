@@ -4,7 +4,15 @@ import modules.filters.ScaleFilter
 import modules.ui.UiError
 import scala.util.Try
 
+/** Detects --scale filter argument. */
 final class ScaleDetector extends FilterDetector {
+
+  /**
+   * Parses scale filter.
+   *
+   * @param args argument chunk
+   * @return ScaleFilter or UI error
+   */
   override def detect(args: List[String]): Either[UiError, ScaleFilter] = {
     args match {
 

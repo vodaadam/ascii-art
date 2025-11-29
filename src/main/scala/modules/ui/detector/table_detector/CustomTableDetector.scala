@@ -3,7 +3,15 @@ package modules.ui.detector.table_detector
 import modules.conversion.{LinearTable, TransformationTable}
 import modules.ui.UiError
 
+/** Detects custom ASCII table definition. */
 final class CustomTableDetector extends TableDetector {
+
+  /**
+   * Parses custom table.
+   *
+   * @param args argument chunk
+   * @return LinearTable or UI error
+   */
   override def detect(args: List[String]): Either[UiError, TransformationTable] =
     args match {
       case "custom-table" :: table :: Nil =>
@@ -15,5 +23,4 @@ final class CustomTableDetector extends TableDetector {
       case _ =>
         Left(UiError.NotThisDetector)
     }
-
 }

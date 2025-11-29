@@ -2,11 +2,21 @@ package modules.filters
 
 import modules.image.ImageChar
 
+/**
+ * Scales ASCII image up or down.
+ *
+ * @param value scale factor
+ */
 final class ScaleFilter(val value: Double) extends Filter[ImageChar] {
 
   require(value > 0.1, s"Scale must be positive and bigger than 0.1, got $value")
 
-
+  /**
+   * Applies scaling to ASCII image.
+   *
+   * @param img input ASCII image
+   * @return scaled image or error
+   */
   override def apply(img: ImageChar): Either[FilterError, ImageChar] = {
     if (value >= 1) {
       return upscale(img)
@@ -14,6 +24,12 @@ final class ScaleFilter(val value: Double) extends Filter[ImageChar] {
     downscale(img)
   }
 
+  /**
+   * Upscales image by factor.
+   *
+   * @param img input image
+   * @return upscaled image or error
+   */
   private def upscale(img: ImageChar): Either[FilterError, ImageChar] = {
 
     val newWidth = (img.width * value).toInt
@@ -42,6 +58,12 @@ final class ScaleFilter(val value: Double) extends Filter[ImageChar] {
     Right(new ImageChar(newWidth, newHeight, builder.result()))
   }
 
+  /**
+   * Downscales image by factor.
+   *
+   * @param img input image
+   * @return downscaled image or error
+   */
   private def downscale(img: ImageChar): Either[FilterError, ImageChar] = {
     val newWidth = (img.width / value).toInt
     val newHeight = (img.height / value).toInt

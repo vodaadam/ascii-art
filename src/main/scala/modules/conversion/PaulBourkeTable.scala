@@ -1,5 +1,10 @@
 package modules.conversion
 
+/**
+ * Paul Bourke ASCII scale table.
+ *
+ * @param scale character scale
+ */
 final class PaulBourkeTable(
                              override val scale: Vector[Char] = Vector(
                                '$', '@', 'B', '%', '8', '&', 'W', 'M', '#', '*',

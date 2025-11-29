@@ -4,7 +4,15 @@ import modules.loader.ImageSource
 import modules.ui.UiError
 import modules.loader.FromJpg
 
-class FromJpgDetector extends SourceDetector {
+/** Detects JPG image source. */
+final class FromJpgDetector extends SourceDetector {
+
+  /**
+   * Parses JPG source.
+   *
+   * @param args argument chunk
+   * @return FromJpg or UI error
+   */
   override def detect(args: List[String]): Either[UiError, ImageSource] = {
     args match {
       case "image" :: path :: Nil if path.toLowerCase.endsWith(".jpg") =>
@@ -17,5 +25,4 @@ class FromJpgDetector extends SourceDetector {
         Left(UiError.NotThisDetector)
     }
   }
-
 }

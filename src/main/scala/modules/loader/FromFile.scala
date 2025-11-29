@@ -5,15 +5,32 @@ import modules.image.{ImageRgb, RgbPixel}
 import java.awt.image.BufferedImage
 import java.io.File
 
+/**
+ * Base class for file-based image sources.
+ *
+ * @param path path to image file
+ */
 abstract class FromFile(path: String) extends ImageSource {
+
+  /**
+   * Decodes file into buffered image.
+   *
+   * @param file input file
+   * @return decode error or image
+   */
   protected def decode(file: File): Either[LoadError, BufferedImage]
 
-  // i did not put it into convertors, because I would expose BufferedImage to the conversion module
+  /**
+   * Converts BufferedImage to ImageRgb.
+   *
+   * @param bufferedImage decoded image
+   * @return RGB image or error
+   */
   protected final def toRgb(bufferedImage: BufferedImage): Either[LoadError, ImageRgb] = {
 
     val width = bufferedImage.getWidth
     val height = bufferedImage.getHeight
-    
+
     val pixelsIter: Iterator[RgbPixel] =
       for {
         y <- Iterator.range(0, height)
@@ -37,6 +54,11 @@ abstract class FromFile(path: String) extends ImageSource {
     }
   }
 
+  /**
+   * Loads image from file path.
+   *
+   * @return RGB image or load error
+   */
   final override def load(): Either[LoadError, ImageRgb] = {
     val file = new File(path)
 

@@ -8,6 +8,14 @@ import modules.ui.detector.filter_detector.FiltersDetectorExecutor
 import modules.ui.detector.output_detector.OutputsDetectorExecutor
 import modules.ui.model.{ProgramPlan, UiCommand}
 
+/**
+ * Parses CLI args into ProgramPlan.
+ *
+ * @param sources source detectors executor
+ * @param tables  table detectors executor
+ * @param filters filter detectors executor
+ * @param outputs output detectors executor
+ */
 final class ProgramArgsController(
                                    sources: SourcesDetectorExecutor,
                                    tables: TablesDetectorExecutor,
@@ -16,7 +24,10 @@ final class ProgramArgsController(
                                  ) {
 
   /**
-   * allArgs: for example List(List("image","a.png"), List("table","paulbourke"), List("invert"), ...)
+   * Parses raw arguments into plan.
+   *
+   * @param rawArgs CLI args
+   * @return plan or UI error
    */
   def parse(rawArgs: List[String]): Either[UiError, ProgramPlan] = {
     for {
@@ -26,6 +37,12 @@ final class ProgramArgsController(
     } yield plan
   }
 
+  /**
+   * Collects commands from all chunks.
+   *
+   * @param allArgs tokenized chunks
+   * @return list of UI commands or error
+   */
   private def collectCommands(allArgs: List[List[String]]): Either[UiError, List[UiCommand]] = {
     allArgs.foldLeft[Either[UiError, List[UiCommand]]](Right(Nil)) {
       case (acc@Left(_), _) => acc // mistake found, we do not continue
@@ -35,8 +52,10 @@ final class ProgramArgsController(
   }
 
   /**
-   * From one chunk of arguments makes one UiCommand
-   * (source / table / filter / output), or UiError.
+   * Detects single UiCommand from chunk.
+   *
+   * @param chunk one parameter chunk
+   * @return command or UI error
    */
   private def detectChunk(chunk: List[String]): Either[UiError, UiCommand] = {
 

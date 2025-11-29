@@ -8,8 +8,14 @@ import modules.ui.detector.table_detector.*
 import modules.ui.model.ProgramPlan
 import modules.ui.{FilterController, ProgramArgsController, UiError}
 
+/** Entry point of ASCII art application. */
 object AsciiArtApplication {
 
+  /**
+   * Runs application from CLI.
+   *
+   * @param args command line arguments
+   */
   def main(args: Array[String]): Unit = {
     val sourcesExecutor = new SourcesDetectorExecutor(
       List(
@@ -57,8 +63,7 @@ object AsciiArtApplication {
       )
     )
 
-
-    // parsin arguments to program paln
+    // parsing arguments to program plan
     argsController.parse(args.toList) match {
       case Left(err) =>
         printUiError(err)
@@ -78,6 +83,11 @@ object AsciiArtApplication {
     }
   }
 
+  /**
+   * Prints user-friendly UI error.
+   *
+   * @param err UI error value
+   */
   private def printUiError(err: UiError): Unit = {
     val msg = err match {
       case UiError.MultipleImageSources => "Multiple image sources provided only one allowed"

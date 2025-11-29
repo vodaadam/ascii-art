@@ -3,7 +3,15 @@ package modules.ui.detector.source_detector
 import modules.loader.{FromPng, ImageSource}
 import modules.ui.UiError
 
-class FromPngDetector extends SourceDetector {
+/** Detects PNG image source. */
+final class FromPngDetector extends SourceDetector {
+
+  /**
+   * Parses PNG source.
+   *
+   * @param args argument chunk
+   * @return FromPng or UI error
+   */
   override def detect(args: List[String]): Either[UiError, ImageSource] = {
     args match {
       case "image" :: path :: Nil if path.toLowerCase.endsWith(".png") =>
@@ -16,5 +24,4 @@ class FromPngDetector extends SourceDetector {
         Left(UiError.NotThisDetector)
     }
   }
-
 }

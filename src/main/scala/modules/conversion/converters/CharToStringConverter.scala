@@ -2,7 +2,15 @@ package modules.conversion.converters
 
 import modules.image.ImageChar
 
+/** Converts ASCII char image to plain string. */
 final class CharToStringConverter extends Converter[ImageChar, String] {
+
+  /**
+   * Flattens char image to lines.
+   *
+   * @param img ASCII char image
+   * @return multi-line string
+   */
   override def convert(img: ImageChar): String = {
     val sb = new StringBuilder(img.width * img.height + img.height)
 

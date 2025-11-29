@@ -6,8 +6,15 @@ import modules.output.Output
 import modules.ui.model.UiCommand.*
 import modules.ui.model.{ProgramPlan, UiCommand}
 
+/** Builds ProgramPlan from detected commands. */
 object ProgramPlanBuilder {
 
+  /**
+   * Creates plan from commands.
+   *
+   * @param cmds UI commands
+   * @return ProgramPlan or UI error
+   */
   def fromCommands(cmds: List[UiCommand]): Either[UiError, ProgramPlan] = {
     val sources = cmds.collect { case UseSource(s) => s }
     val tables = cmds.collect { case UseTable(t) => t }

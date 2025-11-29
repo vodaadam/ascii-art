@@ -4,7 +4,15 @@ import modules.filters.BrightnessFilter
 import modules.ui.UiError
 import scala.util.Try
 
+/** Detects --brightness filter argument. */
 final class BrightnessDetector extends FilterDetector {
+
+  /**
+   * Parses brightness filter from args.
+   *
+   * @param args argument chunk
+   * @return BrightnessFilter or UI error
+   */
   override def detect(args: List[String]): Either[UiError, BrightnessFilter] = args match {
     case "brightness" :: value :: Nil =>
       Try(value.toInt).toOption match {

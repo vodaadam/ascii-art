@@ -1,8 +1,8 @@
 package modules.ui.detector.table_detector
 
-import modules.conversion.{PaulBourkeTable, TransformationTable,DensityBucketsTable,LinearTable}
-import modules.ui.UiError
+import modules.conversion.TransformationTable
 import modules.ui.detector.ArgsDetector
 
+/** Detector for transformation tables. */
 trait TableDetector
-  extends ArgsDetector[TransformationTable] 
+  extends ArgsDetector[TransformationTable]

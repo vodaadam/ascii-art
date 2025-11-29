@@ -1,9 +1,16 @@
 package modules.ui
 
+/** Splits raw CLI args into parameter chunks. */
 object ArgsTokenizer {
   private val ParamPattern = "^--(.+)".r
   private val ValuePattern = "^(?!--)(.+)".r
 
+  /**
+   * Tokenizes arguments list.
+   *
+   * @param args raw CLI args
+   * @return list of chunks or UI error
+   */
   def tokenize(args: List[String]): Either[UiError, List[List[String]]] = {
     import scala.collection.mutable.ListBuffer
 

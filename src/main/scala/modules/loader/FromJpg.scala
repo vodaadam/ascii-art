@@ -4,8 +4,19 @@ import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
 
+/**
+ * JPG image loader.
+ *
+ * @param path path to JPG file
+ */
 final case class FromJpg(path: String) extends FromFile(path) {
 
+  /**
+   * Decodes JPG file to BufferedImage.
+   *
+   * @param file input file
+   * @return buffered image or load error
+   */
   override protected def decode(file: File): Either[LoadError, BufferedImage] = {
     val name = file.getName.toLowerCase
 

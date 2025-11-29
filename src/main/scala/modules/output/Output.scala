@@ -1,13 +1,13 @@
 package modules.output
 
-import modules.image.{Image, ImageChar}
-
-
+/** Output target for ASCII text. */
 trait Output {
+
   /**
-   * Performs output operation for the given string.
+   * Performs output operation.
    *
-   * @return Either an OutputError or a successful result value.
+   * @param string ASCII art text
+   * @return success or output error
    */
   def output(string : String): Either[OutputError, Unit]
 }

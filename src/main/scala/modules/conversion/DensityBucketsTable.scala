@@ -1,5 +1,10 @@
 package modules.conversion
 
+/**
+ * Default density buckets ASCII table.
+ *
+ * @param transformationSpec predefined buckets
+ */
 final class DensityBucketsTable(
                                  transformationSpec: Vector[Bucket] = Vector(
                                    Bucket(0, 10, '@'),
